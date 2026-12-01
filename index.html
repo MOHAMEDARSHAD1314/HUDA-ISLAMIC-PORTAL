@@ -57,7 +57,7 @@ button{cursor:pointer}
 .clock{font:500 40px/1 Fraunces,serif;margin:14px 0 4px}
 .times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .pt{background:#ffffff12;border:1px solid #ffffff1a;border-radius:14px;padding:13px 8px;text-align:center;transition:.2s}
-.pt small{display:block;color:#b9d0c6;font-size:11px}.pt b{font-size:15px}
+.pt small{display:block;color:#b9d0c6;font-size:11px}.pt b{font-size:14px}
 .pt.next{background:linear-gradient(160deg,#e6cf94,#c9a75c);color:var(--g1);border-color:transparent;transform:translateY(-4px)}
 .pt.next small{color:#4a3d16}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
@@ -190,7 +190,9 @@ act1:"5B வகுப்பிற்குத் தொழுகை குறி
 
 const ICON={dashboard:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>',students:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/>',salah:'<path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/>',quran:'<path d="M4 4h7a3 3 0 013 3v14a2 2 0 00-2-2H4zM20 4h-6M20 4v15h-6"/>',teachers:'<path d="M12 3L2 8l10 5 10-5zM6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/>',parents:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',reports:'<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
 const P1=['dashboard','students','salah','quran'],P2=['teachers','parents','reports','settings'];
-const PR=['fajr','dhuhr','asr','maghrib','isha'],PT=['05:02','12:11','15:31','18:04','19:17'];
+const PR=['fajr','dhuhr','asr','maghrib','isha'],PT24=['05:02','12:11','15:31','18:04','19:17'];
+const f12=x=>{const[h,m]=x.split(':');return ((+h%12)||12)+':'+m+' '+(+h<12?'AM':'PM')};
+const PT=PT24.map(f12);
 const ST=[['Muhammad Irfan','3','A',92,6,'Juz 3'],['Aisha Fathima','5','B',97,14,'Juz 9'],['Abdullah Rahman','6','A',81,9,'Juz 5'],['Zainab Begum','4','B',88,11,'Juz 7'],['Yusuf Ali','8','A',74,18,'Juz 12'],['Maryam Sulthana','7','B',95,22,'Juz 15'],['Ibrahim Khalil','5','A',69,5,'Juz 2'],['Hafsa Nazreen','9','A',90,26,'Juz 20']].map((s,i)=>({id:i,name:s[0],cls:s[1],sec:s[2],sal:s[3],qur:Math.round(s[4]/30*100),juz:s[5],pr:s[4]}));
 const S={page:'dashboard',lang:'en',theme:'light',q:'',cls:'all',sid:0,rec:{}};
 ST.forEach(s=>S.rec[s.id]=PR.map((_,i)=>['on','on','late','on','exc'][(i+s.id)%5]));
@@ -202,7 +204,7 @@ function spark(a){const m=Math.max(...a),n=Math.min(...a),p=a.map((v,i)=>`${i*10
 function ring(p,c){const r=54,L=2*Math.PI*r;return `<div class="ring"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--soft)" stroke-width="13"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 70 70)"/></svg><b>${p}%</b></div>`}
 function head(a,b,extra=''){return `<div class="phead"><div><h1>${t(a)}</h1><p>${t(b)}</p></div>${extra}</div>`}
 
-function nextIdx(){const d=new Date(),m=d.getHours()*60+d.getMinutes();const i=PT.findIndex(x=>{const[h,mm]=x.split(':');return h*60+ +mm>m});return i<0?0:i}
+function nextIdx(){const d=new Date(),m=d.getHours()*60+d.getMinutes();const i=PT24.findIndex(x=>{const[h,mm]=x.split(':');return h*60+ +mm>m});return i<0?0:i}
 function dash(){const ni=nextIdx(),w=[88,92,85,95,90,97];const D=['M','T','W','T','F','S'];
 return `<section class="hero"><div><span class="tag"><i></i>${t('demo')}</span><h1 style="margin-top:16px">${t('hi')}</h1><p>${t('wel')}</p><div class="clock" id="clk"></div><small style="color:#b9d0c6">${t('next')}: ${t(PR[ni])} · ${PT[ni]}</small></div>
 <div class="times">${PR.map((p,i)=>`<div class="pt ${i==ni?'next':''}"><small>${t(p)}</small><b>${PT[i]}</b></div>`).join('')}</div></section>
@@ -216,9 +218,9 @@ return `<section class="hero"><div><span class="tag"><i></i>${t('demo')}</span><
 <div class="card"><div class="ch"><div><h3>${t('qp')}</h3><small>${t('qps')}</small></div></div>${ring(58,'var(--gold)')}
 <div class="leg"><div><span><i class="dot" style="background:var(--gold)"></i>${t('read')}</span><b>74%</b></div><div><span><i class="dot" style="background:var(--g3)"></i>${t('hifz')}</span><b>48%</b></div><div><span><i class="dot" style="background:var(--exc)"></i>${t('rev')}</span><b>52%</b></div></div></div></div>
 <div class="card" style="margin-top:16px"><div class="ch"><h3>${t('recent')}</h3></div>
-<div class="act"><div class="ic">☪</div><div><b>${t('act1')}</b><small>08:10</small></div><span class="chip">${t('done')}</span></div>
-<div class="act"><div class="ic">۞</div><div><b>${t('act2')}</b><small>09:25</small></div><span class="chip">${t('done')}</span></div>
-<div class="act"><div class="ic">▤</div><div><b>${t('act3')}</b><small>10:40</small></div><span class="chip w">${t('pend')}</span></div></div>`}
+<div class="act"><div class="ic">☪</div><div><b>${t('act1')}</b><small>8:10 AM</small></div><span class="chip">${t('done')}</span></div>
+<div class="act"><div class="ic">۞</div><div><b>${t('act2')}</b><small>9:25 AM</small></div><span class="chip">${t('done')}</span></div>
+<div class="act"><div class="ic">▤</div><div><b>${t('act3')}</b><small>10:40 AM</small></div><span class="chip w">${t('pend')}</span></div></div>`}
 
 function stu(){const L=ST.filter(s=>(S.cls=='all'||s.cls==S.cls)&&s.name.toLowerCase().includes(S.q.toLowerCase()));
 const opts=['all',...new Set(ST.map(s=>s.cls))].map(c=>`<option value="${c}" ${S.cls==c?'selected':''}>${c=='all'?t('all'):t('cls')+' '+c}</option>`).join('');
@@ -249,7 +251,7 @@ $('nav').innerHTML=`<div class="grp">${t('main')}</div><nav class="nav">${P1.map
 function shell(){document.documentElement.lang=S.lang;document.documentElement.dataset.theme=S.theme;
 $('bsub').textContent=t('sub');$('vtxt').textContent=t('verse');$('gs').placeholder=t('ph');$('meName').textContent=t('admin');$('meRole').textContent=t('prev');$('lang').textContent=S.lang=='en'?'தமிழ்':'EN';nav()}
 function render(){shell();$('view').innerHTML=PAGES[S.page]();tick()}
-function tick(){const c=$('clk');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+function tick(){const c=$('clk');if(c)c.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true})}
 setInterval(tick,15000);
 function modal(h){$('mb').innerHTML=h+`<div style="margin-top:18px;text-align:right"><button class="btn o" data-act="close">${t('close')}</button></div>`;$('modal').classList.add('on')}
 function toast(m){modal(`<h3 style="font:700 18px Fraunces,serif">${m}</h3>`)}

@@ -4,314 +4,363 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#073f35">
-<title>HUDA Islamic Student Portal</title>
+<meta name="theme-color" content="#092f29">
+<title>HUDA MATRICULATION SCHOOL | STUDENT PORTAL</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --green:#073f35;
-  --green2:#0b5949;
-  --gold:#d8b66a;
-  --cream:#f7f8f4;
-  --white:#ffffff;
-  --text:#23332f;
-  --muted:#7b8984;
-  --border:#e8ece8;
-  --shadow:0 8px 28px rgba(20,55,44,.07);
+:root{
+ --green:#092f29;--green2:#10483c;--gold:#c9a75c;
+ --goldlight:#f4ead2;--bg:#f5f6f3;--white:#fff;
+ --ink:#20332c;--muted:#82908a;--line:#e8ede8;
+ --soft:#eff5f0;--shadow:0 5px 24px rgba(25,49,39,.055);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:Arial, sans-serif;color:var(--text)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:flex}
-.sidebar{width:255px;background:linear-gradient(165deg,#073f35,#052e27);color:white;padding:25px 17px;position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px 27px;border-bottom:1px solid #ffffff20}
-.brand-mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:23px}
-.brand h2{font-size:16px;letter-spacing:1.3px;margin:0}
-.brand small{display:block;color:#d5c69e;font-size:10px;letter-spacing:1.6px;margin-top:5px}
-.nav-label{font-size:10px;color:#a9bcb4;letter-spacing:1.8px;padding:25px 12px 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope','Noto Sans Tamil',sans-serif;font-size:13px}
+button{font:inherit;cursor:pointer}
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--green);color:white;padding:23px 17px;display:flex;flex-direction:column;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 7px 23px;border-bottom:1px solid #ffffff20}
+.brand-logo{width:58px;height:58px;object-fit:contain;background:white;border-radius:11px;padding:3px;flex-shrink:0}
+.brand-name{font-size:14px;font-weight:800;letter-spacing:.7px;line-height:1.35}
+.brand-sub{font-size:9px;letter-spacing:1.2px;color:#e0c98f;margin-top:5px;font-weight:700}
+.nav-caption{font-size:9px;font-weight:800;letter-spacing:2px;color:#91aaa0;padding:24px 12px 10px}
 .nav{display:grid;gap:5px}
-.nav button{background:transparent;border:0;color:#d7e1dc;text-align:left;padding:12px 13px;border-radius:9px;font-size:13px;display:flex;align-items:center;gap:12px}
-.nav button:hover,.nav button.active{background:#ffffff18;color:white}
-.nav button.active{border-left:3px solid var(--gold);padding-left:10px}
-.nav-icon{width:19px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:17px 8px 0;color:#c5d4cd;font-size:11px;line-height:1.7}
-.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
-.topbar{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}
+.nav button{border:0;background:transparent;color:#c8d7d0;border-radius:9px;padding:12px 13px;display:flex;align-items:center;gap:13px;text-align:left;font-size:12px;font-weight:600}
+.nav button:hover{background:#ffffff12;color:white}
+.nav button.active{background:#ffffff18;color:white;border-left:3px solid var(--gold);padding-left:10px}
+.nav-icon{width:20px;text-align:center;color:#d7c18e;font-size:17px}
+.sidebar-bottom{margin-top:auto;padding:17px 9px 4px;border-top:1px solid #ffffff20;color:#a9beb4;font-size:10px;line-height:1.8}
+.sidebar-bottom strong{color:#e3cc94}
+.main{margin-left:260px;min-height:100vh}
+.topbar{height:75px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:15}
 .top-left{display:flex;align-items:center;gap:13px}
-.menu-btn{display:none;border:0;background:#f0f4f1;border-radius:8px;padding:9px 11px}
-.page-heading{font-size:17px;font-weight:700}
-.page-sub{font-size:11px;color:var(--muted);margin-top:4px}
-.top-actions{display:flex;align-items:center;gap:12px}
-.lang-btn{border:1px solid var(--border);background:white;padding:9px 13px;border-radius:8px;color:var(--green);font-size:12px;font-weight:700}
-.profile{display:flex;align-items:center;gap:9px;border-left:1px solid var(--border);padding-left:15px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#e7efe9;color:var(--green);display:grid;place-items:center;font-weight:700}
-.profile strong{font-size:12px;display:block}
-.profile small{font-size:10px;color:var(--muted)}
-.content{padding:30px 34px 45px;max-width:1500px;margin:auto}
-.welcome{background:linear-gradient(110deg,#073f35,#0d6651);border-radius:16px;padding:28px 30px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.welcome:after{content:"۞";position:absolute;right:35px;top:-40px;font-size:180px;color:#ffffff0c}
-.welcome .eyebrow{font-size:10px;color:#e6d39d;letter-spacing:2px;font-weight:700}
-.welcome h1{font-size:25px;margin:12px 0 8px;position:relative;z-index:1}
-.welcome p{font-size:12px;color:#d6e6df;margin:0;position:relative;z-index:1}
-.demo-tag{display:inline-block;margin-top:17px;border:1px solid #ffffff50;border-radius:20px;padding:6px 11px;font-size:10px;color:#f5e7bd}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px}
-.section-title h2{font-size:15px;margin:0}
-.section-title span{font-size:11px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow)}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{width:37px;height:37px;border-radius:11px;background:#edf4ef;display:grid;place-items:center;font-size:17px}
-.stat-label{font-size:11px;color:var(--muted);margin-top:16px}
-.stat-value{font-size:25px;font-weight:700;margin-top:5px;color:var(--green)}
-.stat-note{font-size:10px;color:#84928b;margin-top:6px}
-.panel-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px;margin-top:20px}
-.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:var(--shadow);min-width:0}
-.panel h3{font-size:14px;margin:0}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px;color:var(--green)}
+.top-title{font-size:15px;font-weight:800}
+.top-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.top-actions{display:flex;align-items:center;gap:13px}
+.lang-btn{border:1px solid var(--line);background:white;color:var(--green);padding:9px 13px;border-radius:8px;font-size:11px;font-weight:800}
+.profile{display:flex;align-items:center;gap:9px;border-left:1px solid var(--line);padding-left:14px}
+.avatar{width:36px;height:36px;border-radius:11px;background:var(--goldlight);color:var(--green);display:grid;place-items:center;font-weight:800}
+.profile strong{font-size:11px;display:block}
+.profile small{font-size:9px;color:var(--muted);display:block;margin-top:3px}
+.content{max-width:1500px;margin:auto;padding:29px 32px 40px}
+.welcome{background:linear-gradient(110deg,#092f29,#10483c 72%,#165747);border-radius:15px;padding:29px 30px;color:white;position:relative;overflow:hidden;box-shadow:0 9px 25px #092f291c}
+.welcome:after{content:"۞";position:absolute;right:35px;top:-45px;font-size:190px;color:#ffffff0b;pointer-events:none}
+.welcome-kicker{font-size:9px;font-weight:800;letter-spacing:2.5px;color:#d8bd7e}
+.welcome h1{font-size:25px;margin:13px 0 7px;font-weight:800;position:relative;z-index:1}
+.welcome p{font-size:12px;color:#d0dfd8;margin:0;position:relative;z-index:1}
+.welcome-bottom{display:flex;align-items:center;gap:10px;margin-top:19px;position:relative;z-index:1}
+.demo-label{font-size:9px;color:#f0dfb5;border:1px solid #ffffff38;padding:6px 10px;border-radius:30px}
+.welcome-note{font-size:9px;color:#c4d5cc}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
+.section-head h2{font-size:14px;margin:0;font-weight:800}
+.section-head span{font-size:10px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.stat-icon{width:38px;height:38px;background:var(--soft);border-radius:11px;display:grid;place-items:center;color:var(--green);font-size:19px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:15px}
+.stat-value{font-size:25px;font-weight:800;color:var(--green);margin-top:5px}
+.stat-note{font-size:9px;color:#9aa59f;margin-top:5px}
+.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:19px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.panel h3{font-size:12px;font-weight:800;margin:0}
 .panel-desc{font-size:10px;color:var(--muted);margin-top:5px}
-.activity{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #edf0ed}
-.activity:last-child{border:0;padding-bottom:0}
-.activity-icon{width:35px;height:35px;border-radius:10px;background:#f0f5f1;display:grid;place-items:center}
-.activity strong{font-size:11px;display:block}
-.activity small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
-.status{margin-left:auto;font-size:9px;padding:5px 8px;border-radius:20px;background:#fff5df;color:#9b7021;white-space:nowrap}
-.status.good{background:#e8f5ec;color:#267346}
+.activity{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #eff1ee}
+.activity:last-child{border-bottom:0;padding-bottom:0}
+.activity-icon{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:16px}
+.activity strong{font-size:10px;display:block}
+.activity small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+.status{margin-left:auto;font-size:9px;color:#8b6a2c;background:#faf2df;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.status.ready{color:#34764b;background:#eaf5ed}
 .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
-.quick{border:1px solid var(--border);border-radius:10px;padding:15px;background:#fff;text-align:left;color:var(--text)}
-.quick:hover{border-color:var(--gold);background:#fffdf7}
-.quick span{font-size:19px}
-.quick strong{display:block;font-size:11px;margin-top:9px}
-.quick small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+.quick{background:white;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;color:var(--ink);transition:.2s}
+.quick:hover{border-color:var(--gold);background:#fffdf8}
+.quick-icon{width:31px;height:31px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:16px}
+.quick strong{display:block;font-size:10px;margin-top:10px}
+.quick small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
 .page-view{display:none}
 .page-view.active{display:block}
 .page-intro{margin-bottom:20px}
-.page-intro h1{font-size:22px;margin:0 0 7px}
-.page-intro p{font-size:12px;color:var(--muted);margin:0}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}
-.search{padding:11px 13px;border:1px solid var(--border);border-radius:8px;background:white;min-width:220px;outline-color:var(--green)}
-.filter{padding:10px;border:1px solid var(--border);border-radius:8px;background:white;color:var(--text)}
-.table-wrap{overflow-x:auto;background:white;border:1px solid var(--border);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #edf0ed;font-size:11px}
-th{color:var(--muted);font-weight:600;background:#fafbf9}
-td{color:#394a43}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf5ef;color:#267346;font-size:9px}
-.notice{padding:16px;border:1px solid #eadfbe;background:#fffaf0;border-radius:10px;color:#725d2c;font-size:11px;line-height:1.7;margin-bottom:18px}
-.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.module{background:white;border:1px solid var(--border);border-radius:12px;padding:20px}
-.module .symbol{font-size:23px}
-.module h3{font-size:14px;margin:12px 0 7px}
-.module p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
-.module button{margin-top:15px;background:var(--green);color:white;border:0;border-radius:7px;padding:9px 12px;font-size:10px}
-.empty-state{padding:35px;text-align:center;color:var(--muted);font-size:12px}
-.footer{text-align:center;color:#9aa59f;font-size:10px;margin-top:35px}
-.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:15}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.panel-grid{grid-template-columns:1fr}}
+.page-intro h1{font-size:21px;font-weight:800;margin:0 0 6px}
+.page-intro p{font-size:11px;color:var(--muted);margin:0}
+.notice{background:#fffaf0;border:1px solid #eee2c6;color:#806a39;padding:14px 16px;border-radius:9px;font-size:10px;line-height:1.8;margin-bottom:17px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.module{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
+.module-symbol{width:40px;height:40px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-size:19px;color:var(--green)}
+.module h3{font-size:12px;font-weight:800;margin:13px 0 6px}
+.module p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:11px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:10px}
+th{background:#f9faf8;color:var(--muted);font-size:9px;letter-spacing:.7px}
+.pill{background:#edf5ef;color:#39734d;padding:5px 9px;border-radius:20px;font-size:9px}
+.empty-state{text-align:center;padding:35px;color:var(--muted);font-size:11px;line-height:1.8}
+.footer{text-align:center;color:#a1aaa4;font-size:9px;margin-top:35px;letter-spacing:.5px}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:25}
+html[lang="ta"] body{font-family:'Noto Sans Tamil','Manrope',sans-serif}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
  .sidebar{transform:translateX(-100%);transition:transform .25s ease}
  .sidebar.open{transform:translateX(0)}
  .overlay.show{display:block}
- .main{margin-left:0;width:100%}
- .topbar{height:67px;padding:0 15px}
+ .main{margin-left:0}
+ .topbar{height:66px;padding:0 13px}
  .menu-btn{display:block}
- .profile .profile-text{display:none}
- .content{padding:19px 15px 35px}
- .welcome{padding:23px 20px}
+ .content{padding:19px 14px 35px}
+ .welcome{padding:23px 19px}
  .welcome h1{font-size:21px}
- .welcome:after{right:5px;font-size:130px}
- .stats{gap:10px}
- .stat{padding:14px}
+ .welcome:after{font-size:130px;right:3px}
+ .stats{gap:9px}
+ .stat{padding:13px}
  .stat-value{font-size:22px}
+ .profile .profile-text{display:none}
+ .top-actions{gap:8px}
+ .lang-btn{padding:8px 10px}
  .module-grid{grid-template-columns:1fr}
- .search{width:100%;min-width:0}
- .top-actions{gap:7px}
- .lang-btn{padding:8px 9px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="brand-mark">۞</div>
-    <div><h2>HUDA</h2><small>ISLAMIC STUDENT PORTAL</small></div>
+ <div class="brand">
+  <img src="school-logo.webp" alt="HUDA Matriculation School Logo" class="brand-logo">
+  <div>
+   <div class="brand-name">HUDA MATRICULATION SCHOOL</div>
+   <div class="brand-sub">STUDENT PORTAL</div>
   </div>
-  <div class="nav-label" data-en="MAIN MENU" data-ta="முதன்மை மெனு">MAIN MENU</div>
-  <nav class="nav">
-    <button class="active" data-page="dashboard"><span class="nav-icon">▦</span><span data-en="Dashboard" data-ta="முகப்புப் பலகை">Dashboard</span></button>
-    <button data-page="students"><span class="nav-icon">♙</span><span data-en="Students" data-ta="மாணவர்கள்">Students</span></button>
-    <button data-page="salah"><span class="nav-icon">☪</span><span data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</span></button>
-    <button data-page="quran"><span class="nav-icon">۞</span><span data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</span></button>
-  </nav>
-  <div class="nav-label" data-en="MANAGEMENT" data-ta="நிர்வாகம்">MANAGEMENT</div>
-  <nav class="nav">
-    <button data-page="teachers"><span class="nav-icon">♧</span><span data-en="Teachers" data-ta="ஆசிரியர்கள்">Teachers</span></button>
-    <button data-page="parents"><span class="nav-icon">♙</span><span data-en="Parents" data-ta="பெற்றோர்கள்">Parents</span></button>
-    <button data-page="reports"><span class="nav-icon">▤</span><span data-en="Reports" data-ta="அறிக்கைகள்">Reports</span></button>
-    <button data-page="settings"><span class="nav-icon">⚙</span><span data-en="Settings" data-ta="அமைப்புகள்">Settings</span></button>
-  </nav>
-  <div class="sidebar-bottom">HUDA MATRICULATION SCHOOL<br>Islamic Department<br><span style="color:#d8b66a">Knowledge • Faith • Character</span></div>
+ </div>
+
+ <div class="nav-caption" data-en="MAIN MENU" data-ta="முதன்மை மெனு">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">▦</span><span data-en="Dashboard" data-ta="முகப்புப் பலகை">Dashboard</span></button>
+  <button data-page="students"><span class="nav-icon">♙</span><span data-en="Students" data-ta="மாணவர்கள்">Students</span></button>
+  <button data-page="salah"><span class="nav-icon">☪</span><span data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</span></button>
+  <button data-page="quran"><span class="nav-icon">۞</span><span data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</span></button>
+ </nav>
+
+ <div class="nav-caption" data-en="MANAGEMENT" data-ta="நிர்வாகம்">MANAGEMENT</div>
+ <nav class="nav">
+  <button data-page="teachers"><span class="nav-icon">♧</span><span data-en="Teachers" data-ta="ஆசிரியர்கள்">Teachers</span></button>
+  <button data-page="parents"><span class="nav-icon">♙</span><span data-en="Parents" data-ta="பெற்றோர்கள்">Parents</span></button>
+  <button data-page="reports"><span class="nav-icon">▤</span><span data-en="Reports" data-ta="அறிக்கைகள்">Reports</span></button>
+  <button data-page="settings"><span class="nav-icon">⚙</span><span data-en="Settings" data-ta="அமைப்புகள்">Settings</span></button>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <strong>HUDA MATRICULATION SCHOOL</strong><br>
+  Panruti · Islamic Department<br>
+  Knowledge · Faith · Character
+ </div>
 </aside>
+
 <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
 <main class="main">
 <header class="topbar">
-  <div class="top-left">
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-    <div><div class="page-heading" id="topTitle">Dashboard</div><div class="page-sub" data-en="Islamic Department Management" data-ta="இஸ்லாமியத் துறை நிர்வாகம்">Islamic Department Management</div></div>
+ <div class="top-left">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div>
+   <div class="top-title" id="topTitle">Dashboard</div>
+   <div class="top-sub" data-en="HUDA Matriculation School · Student Management" data-ta="ஹுதா மெட்ரிகுலேஷன் பள்ளி · மாணவர் மேலாண்மை">HUDA Matriculation School · Student Management</div>
   </div>
-  <div class="top-actions">
-    <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">தமிழ்</button>
-    <div class="profile"><div class="avatar">A</div><div class="profile-text"><strong>Administrator</strong><small>Admin Preview</small></div></div>
+ </div>
+ <div class="top-actions">
+  <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">தமிழ்</button>
+  <div class="profile">
+   <div class="avatar">A</div>
+   <div class="profile-text"><strong>Administrator</strong><small>Preview Mode</small></div>
   </div>
+ </div>
 </header>
 
 <div class="content">
+
 <section class="page-view active" id="page-dashboard">
-  <div class="welcome">
-    <div class="eyebrow" data-en="HUDA MATRICULATION SCHOOL" data-ta="ஹுதா மெட்ரிகுலேஷன் பள்ளி">HUDA MATRICULATION SCHOOL</div>
-    <h1 data-en="Assalamu Alaikum!" data-ta="அஸ்ஸலாமு அலைக்கும்!">Assalamu Alaikum!</h1>
-    <p data-en="Welcome to your Islamic Student Management Portal." data-ta="இஸ்லாமிய மாணவர் மேலாண்மைத் தளத்திற்கு உங்களை வரவேற்கிறோம்.">Welcome to your Islamic Student Management Portal.</p>
-    <span class="demo-tag" data-en="DEMO PREVIEW · SAMPLE DATA ONLY" data-ta="மாதிரி முன்னோட்டம் · மாதிரித் தரவுகள் மட்டும்">DEMO PREVIEW · SAMPLE DATA ONLY</span>
+ <div class="welcome">
+  <div class="welcome-kicker">HUDA MATRICULATION SCHOOL · PANRUTI</div>
+  <h1 data-en="Assalamu Alaikum!" data-ta="அஸ்ஸலாமு அலைக்கும்!">Assalamu Alaikum!</h1>
+  <p data-en="Welcome to the HUDA Matriculation School Student Portal." data-ta="ஹுதா மெட்ரிகுலேஷன் பள்ளி மாணவர் தளத்திற்கு உங்களை வரவேற்கிறோம்.">Welcome to the HUDA Matriculation School Student Portal.</p>
+  <div class="welcome-bottom">
+   <span class="demo-label" data-en="DEMO PREVIEW" data-ta="மாதிரி முன்னோட்டம்">DEMO PREVIEW</span>
+   <span class="welcome-note" data-en="Sample interface · Secure setup pending" data-ta="மாதிரி இடைமுகம் · பாதுகாப்பு அமைப்பு நிலுவையில்">Sample interface · Secure setup pending</span>
+  </div>
+ </div>
+
+ <div class="section-head">
+  <h2 data-en="Dashboard Overview" data-ta="முகப்புப் பலகைச் சுருக்கம்">Dashboard Overview</h2>
+  <span data-en="System preview" data-ta="அமைப்பு முன்னோட்டம்">System preview</span>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">♙</div><div class="stat-label" data-en="Total Students" data-ta="மொத்த மாணவர்கள்">Total Students</div><div class="stat-value">—</div><div class="stat-note" data-en="Awaiting school data" data-ta="பள்ளித் தரவு நிலுவையில்">Awaiting school data</div></div>
+  <div class="stat"><div class="stat-icon">☪</div><div class="stat-label" data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</div><div class="stat-value">—</div><div class="stat-note" data-en="Database connection pending" data-ta="தரவுத்தள இணைப்பு நிலுவையில்">Database connection pending</div></div>
+  <div class="stat"><div class="stat-icon">۞</div><div class="stat-label" data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</div><div class="stat-value">—</div><div class="stat-note" data-en="Database connection pending" data-ta="தரவுத்தள இணைப்பு நிலுவையில்">Database connection pending</div></div>
+  <div class="stat"><div class="stat-icon">♧</div><div class="stat-label" data-en="Teachers" data-ta="ஆசிரியர்கள்">Teachers</div><div class="stat-value">—</div><div class="stat-note" data-en="Setup pending" data-ta="அமைப்பு நிலுவையில்">Setup pending</div></div>
+ </div>
+
+ <div class="dashboard-grid">
+  <div class="panel">
+   <h3 data-en="Portal Modules" data-ta="தளத்தின் பிரிவுகள்">Portal Modules</h3>
+   <div class="panel-desc" data-en="Key areas of Islamic student development." data-ta="மாணவர்களின் இஸ்லாமியக் கல்வி வளர்ச்சியின் முக்கியப் பிரிவுகள்.">Key areas of Islamic student development.</div>
+   <div class="activity">
+    <div class="activity-icon">♙</div>
+    <div><strong data-en="Student Management" data-ta="மாணவர் மேலாண்மை">Student Management</strong><small data-en="Classes, sections and student profiles" data-ta="வகுப்புகள், பிரிவுகள் மற்றும் மாணவர் விவரங்கள்">Classes, sections and student profiles</small></div>
+    <span class="status">Planned</span>
+   </div>
+   <div class="activity">
+    <div class="activity-icon">☪</div>
+    <div><strong data-en="Daily Salah Tracking" data-ta="தினசரி தொழுகைப் பதிவு">Daily Salah Tracking</strong><small data-en="Five daily prayers and their status" data-ta="ஐந்து நேரத் தொழுகைகள் மற்றும் அவற்றின் நிலை">Five daily prayers and their status</small></div>
+    <span class="status">Planned</span>
+   </div>
+   <div class="activity">
+    <div class="activity-icon">۞</div>
+    <div><strong data-en="Quran Learning Progress" data-ta="குர்ஆன் கற்றல் முன்னேற்றம்">Quran Learning Progress</strong><small data-en="Reading, Hifz and revision" data-ta="ஓதுதல், ஹிஃப்ழ் மற்றும் மீள்பார்வை">Reading, Hifz and revision</small></div>
+    <span class="status">Planned</span>
+   </div>
   </div>
 
-  <div class="section-title"><h2 data-en="Overview" data-ta="சுருக்கமான பார்வை">Overview</h2><span data-en="Illustrative figures only" data-ta="விளக்கத்திற்கான மாதிரி எண்கள்">Illustrative figures only</span></div>
-  <div class="stats">
-    <div class="stat"><div class="stat-top"><span class="stat-icon">♙</span><span>↗</span></div><div class="stat-label" data-en="Total Students" data-ta="மொத்த மாணவர்கள்">Total Students</div><div class="stat-value">450</div><div class="stat-note" data-en="Sample figure – not actual data" data-ta="மாதிரி எண் – உண்மையான தரவு அல்ல">Sample figure – not actual data</div></div>
-    <div class="stat"><div class="stat-top"><span class="stat-icon">☪</span><span>✦</span></div><div class="stat-label" data-en="Salah Entries" data-ta="தொழுகைப் பதிவுகள்">Salah Entries</div><div class="stat-value">—</div><div class="stat-note" data-en="Awaiting database connection" data-ta="தரவுத்தள இணைப்பு நிலுவையில்">Awaiting database connection</div></div>
-    <div class="stat"><div class="stat-top"><span class="stat-icon">۞</span><span>✦</span></div><div class="stat-label" data-en="Quran Entries" data-ta="குர்ஆன் பதிவுகள்">Quran Entries</div><div class="stat-value">—</div><div class="stat-note" data-en="Awaiting database connection" data-ta="தரவுத்தள இணைப்பு நிலுவையில்">Awaiting database connection</div></div>
-    <div class="stat"><div class="stat-top"><span class="stat-icon">♧</span><span>✦</span></div><div class="stat-label" data-en="Teachers" data-ta="ஆசிரியர்கள்">Teachers</div><div class="stat-value">—</div><div class="stat-note" data-en="To be configured" data-ta="அமைக்கப்பட வேண்டியது">To be configured</div></div>
+  <div class="panel">
+   <h3 data-en="Quick Access" data-ta="விரைவு அணுகல்">Quick Access</h3>
+   <div class="panel-desc" data-en="Go directly to a portal module." data-ta="தளத்தின் தேவையான பிரிவிற்குச் செல்லுங்கள்.">Go directly to a portal module.</div>
+   <div class="quick-grid">
+    <button class="quick" onclick="showPage('students')"><span class="quick-icon">♙</span><strong data-en="Students" data-ta="மாணவர்கள்">Students</strong><small data-en="Student directory" data-ta="மாணவர் பட்டியல்">Student directory</small></button>
+    <button class="quick" onclick="showPage('salah')"><span class="quick-icon">☪</span><strong data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</strong><small data-en="Daily prayer tracking" data-ta="தினசரி தொழுகைப் பதிவு">Daily prayer tracking</small></button>
+    <button class="quick" onclick="showPage('quran')"><span class="quick-icon">۞</span><strong data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</strong><small data-en="Learning progress" data-ta="கற்றல் முன்னேற்றம்">Learning progress</small></button>
+    <button class="quick" onclick="showPage('reports')"><span class="quick-icon">▤</span><strong data-en="Reports" data-ta="அறிக்கைகள்">Reports</strong><small data-en="Progress summaries" data-ta="முன்னேற்றச் சுருக்கம்">Progress summaries</small></button>
+   </div>
   </div>
-
-  <div class="panel-grid">
-    <div class="panel">
-      <h3 data-en="Portal Modules" data-ta="தளத்தின் பிரிவுகள்">Portal Modules</h3>
-      <div class="panel-desc" data-en="Manage the key areas of Islamic student development." data-ta="மாணவர்களின் இஸ்லாமியக் கல்வி வளர்ச்சியின் முக்கியப் பிரிவுகளை நிர்வகிக்கவும்.">Manage the key areas of Islamic student development.</div>
-      <div class="activity"><div class="activity-icon">♙</div><div><strong data-en="Student Management" data-ta="மாணவர் மேலாண்மை">Student Management</strong><small data-en="Classes, sections and student profiles" data-ta="வகுப்புகள், பிரிவுகள் மற்றும் மாணவர் விவரங்கள்">Classes, sections and student profiles</small></div><span class="status">Planned</span></div>
-      <div class="activity"><div class="activity-icon">☪</div><div><strong data-en="Daily Salah Tracking" data-ta="தினசரி தொழுகைப் பதிவு">Daily Salah Tracking</strong><small data-en="Five daily prayers and prayer status" data-ta="ஐந்து நேரத் தொழுகைகள் மற்றும் நிலை">Five daily prayers and prayer status</small></div><span class="status">Planned</span></div>
-      <div class="activity"><div class="activity-icon">۞</div><div><strong data-en="Quran Learning Progress" data-ta="குர்ஆன் கற்றல் முன்னேற்றம்">Quran Learning Progress</strong><small data-en="Reading, Hifz and revision" data-ta="ஓதுதல், மனனம் மற்றும் மீள்பார்வை">Reading, Hifz and revision</small></div><span class="status">Planned</span></div>
-    </div>
-    <div class="panel">
-      <h3 data-en="Quick Access" data-ta="விரைவு அணுகல்">Quick Access</h3>
-      <div class="panel-desc" data-en="Navigate to a portal module." data-ta="தளத்தின் ஒரு பிரிவிற்குச் செல்லவும்.">Navigate to a portal module.</div>
-      <div class="quick-grid">
-        <button class="quick" onclick="showPage('students')"><span>♙</span><strong data-en="Students" data-ta="மாணவர்கள்">Students</strong><small data-en="Student directory" data-ta="மாணவர் பட்டியல்">Student directory</small></button>
-        <button class="quick" onclick="showPage('salah')"><span>☪</span><strong data-en="Salah" data-ta="தொழுகை">Salah</strong><small data-en="Daily prayer records" data-ta="தினசரி தொழுகைப் பதிவுகள்">Daily prayer records</small></button>
-        <button class="quick" onclick="showPage('quran')"><span>۞</span><strong data-en="Quran" data-ta="குர்ஆன்">Quran</strong><small data-en="Learning progress" data-ta="கற்றல் முன்னேற்றம்">Learning progress</small></button>
-        <button class="quick" onclick="showPage('reports')"><span>▤</span><strong data-en="Reports" data-ta="அறிக்கைகள்">Reports</strong><small data-en="Progress overview" data-ta="முன்னேற்றச் சுருக்கம்">Progress overview</small></button>
-      </div>
-    </div>
-  </div>
+ </div>
 </section>
 
 <section class="page-view" id="page-students">
-  <div class="page-intro"><h1 data-en="Student Management" data-ta="மாணவர் மேலாண்மை">Student Management</h1><p data-en="Organise students by class and section." data-ta="மாணவர்களை வகுப்பு மற்றும் பிரிவு வாரியாக ஒழுங்குபடுத்துங்கள்.">Organise students by class and section.</p></div>
-  <div class="notice" data-en="Preview only. Student profiles and records will become available after secure database setup." data-ta="இது முன்னோட்டம் மட்டுமே. பாதுகாப்பான தரவுத்தள அமைப்புக்குப் பிறகு மாணவர் விவரங்கள் கிடைக்கும்.">Preview only. Student profiles and records will become available after secure database setup.</div>
-  <div class="toolbar"><input class="search" placeholder="Search students (demo only)" disabled><select class="filter" disabled><option>All Classes</option></select><select class="filter" disabled><option>All Sections</option></select></div>
-  <div class="table-wrap"><table><thead><tr><th>CLASS</th><th>SECTION</th><th>STUDENTS</th><th>STATUS</th></tr></thead><tbody>
-  <tr><td>LKG</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
-  <tr><td>UKG</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
-  <tr><td>1st Standard</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
-  <tr><td>2nd–10th Standard</td><td>A / B</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
-  </tbody></table></div>
+ <div class="page-intro"><h1 data-en="Student Management" data-ta="மாணவர் மேலாண்மை">Student Management</h1><p data-en="Organise students by class and section." data-ta="வகுப்பு மற்றும் பிரிவு வாரியாக மாணவர்களை ஒழுங்குபடுத்துங்கள்.">Organise students by class and section.</p></div>
+ <div class="notice" data-en="Student profiles will be activated after secure database setup. No real student information is stored in this preview." data-ta="பாதுகாப்பான தரவுத்தள அமைப்புக்குப் பிறகு மாணவர் விவரங்கள் செயல்படுத்தப்படும். இந்த முன்னோட்டத்தில் உண்மையான மாணவர் தகவல்கள் சேமிக்கப்படவில்லை.">Student profiles will be activated after secure database setup. No real student information is stored in this preview.</div>
+ <div class="table-wrap"><table><thead><tr><th>CLASS</th><th>SECTION</th><th>STUDENT RECORDS</th><th>STATUS</th></tr></thead><tbody>
+ <tr><td>LKG</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
+ <tr><td>UKG</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
+ <tr><td>1st Standard</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
+ <tr><td>2nd–10th Standard</td><td>A / B</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
+ </tbody></table></div>
 </section>
 
 <section class="page-view" id="page-salah">
-  <div class="page-intro"><h1 data-en="Daily Salah Records" data-ta="தினசரி தொழுகைப் பதிவுகள்">Daily Salah Records</h1><p data-en="Track the five daily prayers with clear status options." data-ta="ஐந்து நேரத் தொழுகைகளையும் தெளிவான நிலைகளுடன் பதிவு செய்யுங்கள்.">Track the five daily prayers with clear status options.</p></div>
-  <div class="notice" data-en="This module is a design preview. Parents and teachers will be able to submit records after secure login and database setup." data-ta="இது வடிவமைப்பு முன்னோட்டம். பாதுகாப்பான உள்நுழைவு மற்றும் தரவுத்தள அமைப்புக்குப் பிறகு பெற்றோர்களும் ஆசிரியர்களும் பதிவுகளைச் சமர்ப்பிக்கலாம்.">This module is a design preview. Parents and teachers will be able to submit records after secure login and database setup.</div>
-  <div class="module-grid">
-    <div class="module"><div class="symbol">🌅</div><h3>Fajr</h3><p>Morning prayer record</p></div>
-    <div class="module"><div class="symbol">☀️</div><h3>Dhuhr</h3><p>Midday prayer record</p></div>
-    <div class="module"><div class="symbol">🌤️</div><h3>Asr</h3><p>Afternoon prayer record</p></div>
-    <div class="module"><div class="symbol">🌇</div><h3>Maghrib</h3><p>Sunset prayer record</p></div>
-    <div class="module"><div class="symbol">🌙</div><h3>Isha</h3><p>Night prayer record</p></div>
-  </div>
-  <div class="panel" style="margin-top:17px"><h3 data-en="Prayer status options" data-ta="தொழுகை நிலை விருப்பங்கள்">Prayer status options</h3><div class="activity"><div><strong>Performed on time</strong><small>நேரத்தில் தொழப்பட்டது</small></div></div><div class="activity"><div><strong>Performed late</strong><small>தாமதமாக தொழப்பட்டது</small></div></div><div class="activity"><div><strong>Missed</strong><small>தொழப்படவில்லை</small></div></div><div class="activity"><div><strong>Excused</strong><small>சலுகை நிலை</small></div></div></div>
+ <div class="page-intro"><h1 data-en="Daily Salah Records" data-ta="தினசரி தொழுகைப் பதிவுகள்">Daily Salah Records</h1><p data-en="Track the five daily prayers with clear status options." data-ta="ஐந்து நேரத் தொழுகைகளையும் தெளிவான நிலைகளுடன் பதிவு செய்யுங்கள்.">Track the five daily prayers with clear status options.</p></div>
+ <div class="notice" data-en="Parents and teachers will be able to submit records after secure login and database setup." data-ta="பாதுகாப்பான உள்நுழைவு மற்றும் தரவுத்தள அமைப்புக்குப் பிறகு பெற்றோர்களும் ஆசிரியர்களும் பதிவுகளைச் சமர்ப்பிக்கலாம்.">Parents and teachers will be able to submit records after secure login and database setup.</div>
+ <div class="module-grid">
+  <div class="module"><div class="module-symbol">🌅</div><h3>Fajr</h3><p>Morning prayer record</p></div>
+  <div class="module"><div class="module-symbol">☀</div><h3>Dhuhr</h3><p>Midday prayer record</p></div>
+  <div class="module"><div class="module-symbol">◉</div><h3>Asr</h3><p>Afternoon prayer record</p></div>
+  <div class="module"><div class="module-symbol">🌇</div><h3>Maghrib</h3><p>Sunset prayer record</p></div>
+  <div class="module"><div class="module-symbol">☾</div><h3>Isha</h3><p>Night prayer record</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h3>Prayer Status Options</h3>
+  <div class="activity"><div><strong>Performed on time</strong><small>நேரத்தில் தொழப்பட்டது</small></div></div>
+  <div class="activity"><div><strong>Performed late</strong><small>தாமதமாக தொழப்பட்டது</small></div></div>
+  <div class="activity"><div><strong>Missed</strong><small>தொழப்படவில்லை</small></div></div>
+  <div class="activity"><div><strong>Excused</strong><small>சலுகை நிலை</small></div></div>
+ </div>
 </section>
 
 <section class="page-view" id="page-quran">
-  <div class="page-intro"><h1 data-en="Quran Learning Records" data-ta="குர்ஆன் கற்றல் பதிவுகள்">Quran Learning Records</h1><p data-en="Monitor reading, memorisation and revision progress." data-ta="ஓதுதல், மனனம் மற்றும் மீள்பார்வை முன்னேற்றத்தைக் கண்காணிக்கவும்.">Monitor reading, memorisation and revision progress.</p></div>
-  <div class="notice" data-en="Quran records will support both parent and teacher entries, with teacher feedback and verification." data-ta="பெற்றோர் மற்றும் ஆசிரியர் பதிவுகள், ஆசிரியர் கருத்துகள் மற்றும் சரிபார்ப்புடன் குர்ஆன் பதிவுகள் அமைக்கப்படும்.">Quran records will support both parent and teacher entries, with teacher feedback and verification.</div>
-  <div class="module-grid">
-    <div class="module"><div class="symbol">📖</div><h3 data-en="Quran Reading" data-ta="குர்ஆன் ஓதுதல்">Quran Reading</h3><p data-en="Surah, starting and ending ayah, reading quality and Tajweed." data-ta="ஸூரா, தொடக்க மற்றும் இறுதி வசனம், ஓதுதல் தரம் மற்றும் தஜ்வீத்.">Surah, starting and ending ayah, reading quality and Tajweed.</p></div>
-    <div class="module"><div class="symbol">🕌</div><h3 data-en="Hifz – Memorisation" data-ta="ஹிஃப்ழ் – மனனம்">Hifz – Memorisation</h3><p data-en="New memorisation, completed portion and assessment." data-ta="புதிய மனனம், நிறைவு செய்த பகுதி மற்றும் மதிப்பீடு.">New memorisation, completed portion and assessment.</p></div>
-    <div class="module"><div class="symbol">🔄</div><h3 data-en="Revision – Muraja'ah" data-ta="மீள்பார்வை – முராஜஆ">Revision – Muraja'ah</h3><p data-en="Previously memorised portions and revision progress." data-ta="ஏற்கனவே மனனம் செய்த பகுதிகள் மற்றும் மீள்பார்வை முன்னேற்றம்.">Previously memorised portions and revision progress.</p></div>
-    <div class="module"><div class="symbol">✍️</div><h3 data-en="Teacher Assessment" data-ta="ஆசிரியர் மதிப்பீடு">Teacher Assessment</h3><p data-en="Feedback, corrections, mistakes and verification." data-ta="கருத்துகள், திருத்தங்கள், தவறுகள் மற்றும் சரிபார்ப்பு.">Feedback, corrections, mistakes and verification.</p></div>
-  </div>
+ <div class="page-intro"><h1 data-en="Quran Learning Records" data-ta="குர்ஆன் கற்றல் பதிவுகள்">Quran Learning Records</h1><p data-en="Monitor reading, memorisation and revision progress." data-ta="ஓதுதல், மனனம் மற்றும் மீள்பார்வை முன்னேற்றத்தைக் கண்காணிக்கவும்.">Monitor reading, memorisation and revision progress.</p></div>
+ <div class="notice" data-en="Parents and teachers will be able to submit Quran records, with teacher feedback and verification." data-ta="பெற்றோர்களும் ஆசிரியர்களும் குர்ஆன் பதிவுகளைச் சமர்ப்பிக்கலாம். ஆசிரியர் கருத்துகளும் சரிபார்ப்பும் இடம்பெறும்.">Parents and teachers will be able to submit Quran records, with teacher feedback and verification.</div>
+ <div class="module-grid">
+  <div class="module"><div class="module-symbol">📖</div><h3>Quran Reading</h3><p>Surah, starting and ending ayah, reading quality and Tajweed.</p></div>
+  <div class="module"><div class="module-symbol">✦</div><h3>Hifz – Memorisation</h3><p>New memorisation, completed portion and assessment.</p></div>
+  <div class="module"><div class="module-symbol">↻</div><h3>Revision – Muraja'ah</h3><p>Previously memorised portions and revision progress.</p></div>
+  <div class="module"><div class="module-symbol">✓</div><h3>Teacher Assessment</h3><p>Feedback, corrections, mistakes and verification.</p></div>
+ </div>
 </section>
 
 <section class="page-view" id="page-teachers">
-  <div class="page-intro"><h1 data-en="Teacher Management" data-ta="ஆசிரியர் மேலாண்மை">Teacher Management</h1><p data-en="Teacher accounts, assigned classes and student progress review." data-ta="ஆசிரியர் கணக்குகள், ஒதுக்கப்பட்ட வகுப்புகள் மற்றும் மாணவர் முன்னேற்ற ஆய்வு.">Teacher accounts, assigned classes and student progress review.</p></div>
-  <div class="notice">Teacher account creation and class permissions will be configured securely in the next development stage.</div>
-  <div class="empty-state">♧<br><br>Teacher management will be activated after database setup.</div>
+ <div class="page-intro"><h1 data-en="Teacher Management" data-ta="ஆசிரியர் மேலாண்மை">Teacher Management</h1><p data-en="Teacher accounts, assigned classes and progress review." data-ta="ஆசிரியர் கணக்குகள், ஒதுக்கப்பட்ட வகுப்புகள் மற்றும் முன்னேற்ற ஆய்வு.">Teacher accounts, assigned classes and progress review.</p></div>
+ <div class="notice">Teacher accounts and class permissions will be configured securely in the next development stage.</div>
+ <div class="panel empty-state">Teacher management will be activated after database setup.</div>
 </section>
 
 <section class="page-view" id="page-parents">
-  <div class="page-intro"><h1 data-en="Parent Management" data-ta="பெற்றோர் மேலாண்மை">Parent Management</h1><p data-en="Parent ID accounts and linked children." data-ta="பெற்றோர் அடையாளக் கணக்குகள் மற்றும் இணைக்கப்பட்ட குழந்தைகள்.">Parent ID accounts and linked children.</p></div>
-  <div class="notice">Parent login will use a Parent ID and password. One parent account can be securely linked to more than one child.</div>
-  <div class="panel"><h3 data-en="Parent Portal Access" data-ta="பெற்றோர் தள அணுகல்">Parent Portal Access</h3><p class="panel-desc">Parent ID + Password · Secure account access · Linked children only</p><div class="empty-state">Parent accounts will be created by the school after secure authentication is configured.</div></div>
+ <div class="page-intro"><h1 data-en="Parent Management" data-ta="பெற்றோர் மேலாண்மை">Parent Management</h1><p data-en="Parent ID accounts and linked children." data-ta="பெற்றோர் அடையாளக் கணக்குகள் மற்றும் இணைக்கப்பட்ட குழந்தைகள்.">Parent ID accounts and linked children.</p></div>
+ <div class="notice">Parent login will use a Parent ID and password. One parent account can be securely linked to multiple children.</div>
+ <div class="panel"><h3>Parent Portal Access</h3><div class="panel-desc">Parent ID · Password · Linked children</div><div class="empty-state">Parent accounts will be created after secure authentication is configured.</div></div>
 </section>
 
 <section class="page-view" id="page-reports">
-  <div class="page-intro"><h1 data-en="Reports & Progress" data-ta="அறிக்கைகள் மற்றும் முன்னேற்றம்">Reports & Progress</h1><p data-en="Review student development and learning progress." data-ta="மாணவர்களின் வளர்ச்சி மற்றும் கற்றல் முன்னேற்றத்தைப் பார்வையிடுங்கள்.">Review student development and learning progress.</p></div>
-  <div class="notice">Reports will be generated from verified records only. No real statistics are available in this preview.</div>
-  <div class="module-grid"><div class="module"><div class="symbol">☪</div><h3>Salah Reports</h3><p>Daily and monthly prayer records.</p></div><div class="module"><div class="symbol">۞</div><h3>Quran Reports</h3><p>Reading, Hifz and revision progress.</p></div><div class="module"><div class="symbol">♙</div><h3>Student Reports</h3><p>Individual student progress summaries.</p></div><div class="module"><div class="symbol">✓</div><h3>Teacher Verification</h3><p>Pending, verified and correction records.</p></div></div>
+ <div class="page-intro"><h1 data-en="Reports & Progress" data-ta="அறிக்கைகள் மற்றும் முன்னேற்றம்">Reports & Progress</h1><p data-en="Review student development and learning progress." data-ta="மாணவர்களின் வளர்ச்சி மற்றும் கற்றல் முன்னேற்றத்தைப் பார்வையிடுங்கள்.">Review student development and learning progress.</p></div>
+ <div class="notice">Reports will be generated from verified records only. This preview does not contain actual student statistics.</div>
+ <div class="module-grid">
+  <div class="module"><div class="module-symbol">☪</div><h3>Salah Reports</h3><p>Daily and monthly prayer records.</p></div>
+  <div class="module"><div class="module-symbol">۞</div><h3>Quran Reports</h3><p>Reading, Hifz and revision progress.</p></div>
+  <div class="module"><div class="module-symbol">♙</div><h3>Student Reports</h3><p>Individual student progress summaries.</p></div>
+  <div class="module"><div class="module-symbol">✓</div><h3>Teacher Verification</h3><p>Pending, verified and correction records.</p></div>
+ </div>
 </section>
 
 <section class="page-view" id="page-settings">
-  <div class="page-intro"><h1 data-en="Portal Settings" data-ta="தள அமைப்புகள்">Portal Settings</h1><p data-en="School information and portal configuration." data-ta="பள்ளித் தகவல்கள் மற்றும் தள அமைப்பு.">School information and portal configuration.</p></div>
-  <div class="panel"><h3>HUDA MATRICULATION SCHOOL</h3><p class="panel-desc">Islamic Department · HUDA Islamic Student Portal</p><div class="activity"><div><strong>Languages</strong><small>English and Tamil</small></div><span class="status good">Enabled</span></div><div class="activity"><div><strong>Authentication</strong><small>Secure login setup pending</small></div><span class="status">Pending</span></div><div class="activity"><div><strong>Database</strong><small>Supabase connection pending</small></div><span class="status">Pending</span></div></div>
+ <div class="page-intro"><h1 data-en="Portal Settings" data-ta="தள அமைப்புகள்">Portal Settings</h1><p data-en="School information and portal configuration." data-ta="பள்ளித் தகவல்கள் மற்றும் தள அமைப்பு.">School information and portal configuration.</p></div>
+ <div class="panel">
+  <h3>HUDA MATRICULATION SCHOOL</h3>
+  <div class="panel-desc">Panruti · Islamic Department · Student Portal</div>
+  <div class="activity"><div><strong>Languages</strong><small>English and Tamil</small></div><span class="status ready">Enabled</span></div>
+  <div class="activity"><div><strong>Authentication</strong><small>Secure login setup pending</small></div><span class="status">Pending</span></div>
+  <div class="activity"><div><strong>Database</strong><small>Database connection pending</small></div><span class="status">Pending</span></div>
+ </div>
 </section>
 
-<div class="footer">HUDA ISLAMIC STUDENT PORTAL · BUILT WITH CARE</div>
+<div class="footer">HUDA MATRICULATION SCHOOL · STUDENT PORTAL · PANRUTI</div>
 </div>
 </main>
 </div>
 
 <script>
-let currentLanguage = "en";
+let currentLanguage="en";
 
-function showPage(page) {
-  document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
-  const target = document.getElementById("page-" + page);
-  if (target) target.classList.add("active");
+function showPage(page){
+ document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
+ const target=document.getElementById("page-"+page);
+ if(target) target.classList.add("active");
 
-  document.querySelectorAll(".nav button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.page === page);
-  });
+ document.querySelectorAll(".nav button").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===page);
+ });
 
-  const activeButton = document.querySelector('.nav button[data-page="' + page + '"]');
-  const title = activeButton ? activeButton.innerText.trim() : "Dashboard";
-  document.getElementById("topTitle").innerText = title;
+ const active=document.querySelector('.nav button[data-page="'+page+'"]');
+ document.getElementById("topTitle").innerText=active?active.innerText.trim():"Dashboard";
 
-  if (window.innerWidth <= 700) {
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("overlay").classList.remove("show");
-  }
-  window.scrollTo({top:0, behavior:"smooth"});
+ if(window.innerWidth<=700){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll(".nav button").forEach(btn => {
-  btn.addEventListener("click", () => showPage(btn.dataset.page));
+document.querySelectorAll(".nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
 
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("overlay").classList.toggle("show");
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
 }
 
-function toggleLanguage() {
-  currentLanguage = currentLanguage === "en" ? "ta" : "en";
-  document.documentElement.lang = currentLanguage;
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="en"?"ta":"en";
+ document.documentElement.lang=currentLanguage;
 
-  document.querySelectorAll("[data-en]").forEach(el => {
-    el.innerText = el.dataset[currentLanguage];
-  });
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.innerText=el.dataset[currentLanguage];
+ });
 
-  document.getElementById("langBtn").innerText =
-    currentLanguage === "en" ? "தமிழ்" : "English";
+ document.getElementById("langBtn").innerText=currentLanguage==="en"?"தமிழ்":"English";
 
-  const active = document.querySelector(".nav button.active");
-  if (active) document.getElementById("topTitle").innerText = active.innerText.trim();
+ const active=document.querySelector(".nav button.active");
+ if(active) document.getElementById("topTitle").innerText=active.innerText.trim();
 }
 </script>
 </body>

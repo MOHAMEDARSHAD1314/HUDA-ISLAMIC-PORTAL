@@ -1,367 +1,279 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#092f29">
-<title>HUDA MATRICULATION SCHOOL | STUDENT PORTAL</title>
-
+<meta name="theme-color" content="#0a2e28">
+<title>HUDA Matriculation School | Student Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --green:#092f29;--green2:#10483c;--gold:#c9a75c;
- --goldlight:#f4ead2;--bg:#f5f6f3;--white:#fff;
- --ink:#20332c;--muted:#82908a;--line:#e8ede8;
- --soft:#eff5f0;--shadow:0 5px 24px rgba(25,49,39,.055);
-}
+:root{--g1:#0a2e28;--g2:#124a3d;--g3:#1d6b58;--gold:#c9a75c;--gold2:#e6cf94;
+--bg:#f3f5f1;--card:#fff;--ink:#17302a;--mute:#6f817a;--line:#e3eae4;--soft:#edf4ee;
+--ok:#2f8a57;--late:#d39a1f;--miss:#c4533f;--exc:#5b7fa6;--sh:0 1px 2px rgba(10,46,40,.05),0 10px 30px rgba(10,46,40,.06)}
+[data-theme=dark]{--bg:#09160f;--card:#112820;--ink:#e6efe9;--mute:#8aa196;--line:#1e3a30;--soft:#16332a;--sh:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope','Noto Sans Tamil',sans-serif;font-size:13px}
-button{font:inherit;cursor:pointer}
-.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--green);color:white;padding:23px 17px;display:flex;flex-direction:column;z-index:30}
-.brand{display:flex;align-items:center;gap:11px;padding:3px 7px 23px;border-bottom:1px solid #ffffff20}
-.brand-logo{width:58px;height:58px;object-fit:contain;background:white;border-radius:11px;padding:3px;flex-shrink:0}
-.brand-name{font-size:14px;font-weight:800;letter-spacing:.7px;line-height:1.35}
-.brand-sub{font-size:9px;letter-spacing:1.2px;color:#e0c98f;margin-top:5px;font-weight:700}
-.nav-caption{font-size:9px;font-weight:800;letter-spacing:2px;color:#91aaa0;padding:24px 12px 10px}
-.nav{display:grid;gap:5px}
-.nav button{border:0;background:transparent;color:#c8d7d0;border-radius:9px;padding:12px 13px;display:flex;align-items:center;gap:13px;text-align:left;font-size:12px;font-weight:600}
-.nav button:hover{background:#ffffff12;color:white}
-.nav button.active{background:#ffffff18;color:white;border-left:3px solid var(--gold);padding-left:10px}
-.nav-icon{width:20px;text-align:center;color:#d7c18e;font-size:17px}
-.sidebar-bottom{margin-top:auto;padding:17px 9px 4px;border-top:1px solid #ffffff20;color:#a9beb4;font-size:10px;line-height:1.8}
-.sidebar-bottom strong{color:#e3cc94}
-.main{margin-left:260px;min-height:100vh}
-.topbar{height:75px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:15}
-.top-left{display:flex;align-items:center;gap:13px}
-.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 11px;color:var(--green)}
-.top-title{font-size:15px;font-weight:800}
-.top-sub{font-size:10px;color:var(--muted);margin-top:4px}
-.top-actions{display:flex;align-items:center;gap:13px}
-.lang-btn{border:1px solid var(--line);background:white;color:var(--green);padding:9px 13px;border-radius:8px;font-size:11px;font-weight:800}
-.profile{display:flex;align-items:center;gap:9px;border-left:1px solid var(--line);padding-left:14px}
-.avatar{width:36px;height:36px;border-radius:11px;background:var(--goldlight);color:var(--green);display:grid;place-items:center;font-weight:800}
-.profile strong{font-size:11px;display:block}
-.profile small{font-size:9px;color:var(--muted);display:block;margin-top:3px}
-.content{max-width:1500px;margin:auto;padding:29px 32px 40px}
-.welcome{background:linear-gradient(110deg,#092f29,#10483c 72%,#165747);border-radius:15px;padding:29px 30px;color:white;position:relative;overflow:hidden;box-shadow:0 9px 25px #092f291c}
-.welcome:after{content:"۞";position:absolute;right:35px;top:-45px;font-size:190px;color:#ffffff0b;pointer-events:none}
-.welcome-kicker{font-size:9px;font-weight:800;letter-spacing:2.5px;color:#d8bd7e}
-.welcome h1{font-size:25px;margin:13px 0 7px;font-weight:800;position:relative;z-index:1}
-.welcome p{font-size:12px;color:#d0dfd8;margin:0;position:relative;z-index:1}
-.welcome-bottom{display:flex;align-items:center;gap:10px;margin-top:19px;position:relative;z-index:1}
-.demo-label{font-size:9px;color:#f0dfb5;border:1px solid #ffffff38;padding:6px 10px;border-radius:30px}
-.welcome-note{font-size:9px;color:#c4d5cc}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
-.section-head h2{font-size:14px;margin:0;font-weight:800}
-.section-head span{font-size:10px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
-.stat-icon{width:38px;height:38px;background:var(--soft);border-radius:11px;display:grid;place-items:center;color:var(--green);font-size:19px}
-.stat-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:15px}
-.stat-value{font-size:25px;font-weight:800;color:var(--green);margin-top:5px}
-.stat-note{font-size:9px;color:#9aa59f;margin-top:5px}
-.dashboard-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:19px}
-.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow);min-width:0}
-.panel h3{font-size:12px;font-weight:800;margin:0}
-.panel-desc{font-size:10px;color:var(--muted);margin-top:5px}
-.activity{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #eff1ee}
-.activity:last-child{border-bottom:0;padding-bottom:0}
-.activity-icon{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:16px}
-.activity strong{font-size:10px;display:block}
-.activity small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
-.status{margin-left:auto;font-size:9px;color:#8b6a2c;background:#faf2df;padding:5px 9px;border-radius:20px;white-space:nowrap}
-.status.ready{color:#34764b;background:#eaf5ed}
-.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
-.quick{background:white;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;color:var(--ink);transition:.2s}
-.quick:hover{border-color:var(--gold);background:#fffdf8}
-.quick-icon{width:31px;height:31px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:16px}
-.quick strong{display:block;font-size:10px;margin-top:10px}
-.quick small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.page-view{display:none}
-.page-view.active{display:block}
-.page-intro{margin-bottom:20px}
-.page-intro h1{font-size:21px;font-weight:800;margin:0 0 6px}
-.page-intro p{font-size:11px;color:var(--muted);margin:0}
-.notice{background:#fffaf0;border:1px solid #eee2c6;color:#806a39;padding:14px 16px;border-radius:9px;font-size:10px;line-height:1.8;margin-bottom:17px}
-.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.module{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
-.module-symbol{width:40px;height:40px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-size:19px;color:var(--green)}
-.module h3{font-size:12px;font-weight:800;margin:13px 0 6px}
-.module p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
-.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:11px}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:10px}
-th{background:#f9faf8;color:var(--muted);font-size:9px;letter-spacing:.7px}
-.pill{background:#edf5ef;color:#39734d;padding:5px 9px;border-radius:20px;font-size:9px}
-.empty-state{text-align:center;padding:35px;color:var(--muted);font-size:11px;line-height:1.8}
-.footer{text-align:center;color:#a1aaa4;font-size:9px;margin-top:35px;letter-spacing:.5px}
-.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:25}
-html[lang="ta"] body{font-family:'Noto Sans Tamil','Manrope',sans-serif}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}}
-@media(max-width:700px){
- .sidebar{transform:translateX(-100%);transition:transform .25s ease}
- .sidebar.open{transform:translateX(0)}
- .overlay.show{display:block}
- .main{margin-left:0}
- .topbar{height:66px;padding:0 13px}
- .menu-btn{display:block}
- .content{padding:19px 14px 35px}
- .welcome{padding:23px 19px}
- .welcome h1{font-size:21px}
- .welcome:after{font-size:130px;right:3px}
- .stats{gap:9px}
- .stat{padding:13px}
- .stat-value{font-size:22px}
- .profile .profile-text{display:none}
- .top-actions{gap:8px}
- .lang-btn{padding:8px 10px}
- .module-grid{grid-template-columns:1fr}
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Plus Jakarta Sans','Noto Sans Tamil',sans-serif;transition:background .3s}
+h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.side{position:fixed;inset:0 auto 0 0;width:272px;background:linear-gradient(180deg,var(--g1),#071f1b);color:#fff;padding:22px 16px;display:flex;flex-direction:column;z-index:40;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 6px 20px;border-bottom:1px solid #ffffff1c}
+.logo{width:54px;height:54px;border-radius:14px;background:#fff;object-fit:contain;padding:3px;flex:none}
+.brand b{font:700 15px/1.25 Fraunces,serif;letter-spacing:.3px;display:block}
+.brand small{color:var(--gold2);font-size:11px}
+.grp{font-size:11px;color:#8fb0a4;padding:22px 12px 8px}
+.nav button{width:100%;display:flex;gap:12px;align-items:center;border:0;background:none;color:#c6d9d1;padding:11px 12px;border-radius:12px;font-weight:500;text-align:left;margin-bottom:2px;transition:.2s}
+.nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.nav button:hover{background:#ffffff12;color:#fff}
+.nav button.on{background:linear-gradient(90deg,#c9a75c30,#c9a75c0a);color:#fff;box-shadow:inset 3px 0 var(--gold)}
+.nav button.on svg{color:var(--gold2)}
+.verse{margin-top:auto;padding:16px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff14;font-size:12px;color:#c6d9d1}
+.verse .ar{font:500 20px/1.6 serif;color:var(--gold2);direction:rtl;text-align:right;display:block}
+.main{margin-left:272px;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;height:72px;display:flex;align-items:center;gap:14px;padding:0 30px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.burger{display:none}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:11px;height:40px;min-width:40px;padding:0 12px;display:grid;place-items:center;font-weight:700;color:var(--g2)}
+[data-theme=dark] .ib{color:var(--gold2)}
+.search{flex:1;max-width:420px;position:relative}
+.search input{width:100%;height:40px;border:1px solid var(--line);background:var(--soft);border-radius:11px;padding:0 14px 0 38px;outline:0}
+.search svg{position:absolute;left:12px;top:11px;width:18px;stroke:var(--mute);fill:none;stroke-width:2}
+.sp{flex:1}
+.me{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#a98638);color:var(--g1);display:grid;place-items:center;font-weight:800}
+.me b{display:block;font-size:13px;line-height:1.2}.me small{color:var(--mute);font-size:11px}
+.wrap{padding:28px 30px 50px;max-width:1440px;margin:auto}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px;color:#fff;background:radial-gradient(900px 300px at 85% -20%,#2b8a72 0%,transparent 60%),linear-gradient(120deg,var(--g1),var(--g2));box-shadow:var(--sh);display:grid;grid-template-columns:1.1fr 1.4fr;gap:28px;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M40 4l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.hero h1{font:700 34px/1.15 Fraunces,serif;margin-bottom:10px}
+.hero p{color:#cfe2da;margin:0 0 18px;max-width:46ch}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff3a;border-radius:99px;padding:6px 12px;font-size:12px;color:var(--gold2)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--gold2);animation:pu 2s infinite}
+@keyframes pu{50%{opacity:.3}}
+.clock{font:500 40px/1 Fraunces,serif;margin:14px 0 4px}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pt{background:#ffffff12;border:1px solid #ffffff1a;border-radius:14px;padding:13px 8px;text-align:center;transition:.2s}
+.pt small{display:block;color:#b9d0c6;font-size:11px}.pt b{font-size:15px}
+.pt.next{background:linear-gradient(160deg,#e6cf94,#c9a75c);color:var(--g1);border-color:transparent;transform:translateY(-4px)}
+.pt.next small{color:#4a3d16}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);min-width:0}
+.stat small{color:var(--mute);font-weight:600}
+.stat .v{font:700 32px/1.1 Fraunces,serif;margin:8px 0 4px}
+.stat .d{font-size:12px;color:var(--ok);font-weight:600}
+.spark{width:100%;height:34px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.ch h3{font:700 17px Fraunces,serif}.ch small{color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar div{width:100%;max-width:44px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--g3),var(--g2));position:relative;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.bar div span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700}
+.bar small{color:var(--mute);font-size:11px}
+.ring{display:grid;place-items:center;position:relative;margin:6px auto}
+.ring b{position:absolute;font:700 28px Fraunces,serif}
+.leg{display:grid;gap:8px;margin-top:10px}
+.leg div{display:flex;justify-content:space-between;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.act{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.act:last-child{border:0}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--g3);font-weight:700;flex:none}
+.act b{display:block;font-size:13px}.act small{color:var(--mute)}
+.chip{margin-left:auto;font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--g3);white-space:nowrap}
+.chip.w{background:#fbf1d8;color:#8a6414}.chip.r{background:#f8e3de;color:var(--miss)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.phead h1{font:700 28px Fraunces,serif}.phead p{margin:4px 0 0;color:var(--mute)}
+.btn{border:0;background:linear-gradient(135deg,var(--g2),var(--g1));color:#fff;border-radius:11px;padding:11px 18px;font-weight:600;box-shadow:0 6px 16px #0a2e2833}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.tools input,.tools select{height:40px;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:0 12px;outline:0}
+.tw{overflow-x:auto;padding:0}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{font-size:12px;color:var(--mute);text-align:left;padding:14px 18px;background:var(--soft);font-weight:600}
+td{padding:13px 18px;border-top:1px solid var(--line)}
+tbody tr{cursor:pointer;transition:.15s}tbody tr:hover{background:var(--soft)}
+.who{display:flex;gap:11px;align-items:center}
+.who .av{width:34px;height:34px;font-size:13px;border-radius:10px}
+.pb{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;min-width:90px}
+.pb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g3),var(--gold))}
+.pr{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border:0}
+.pr h3{font:700 16px Fraunces,serif}.pr small{color:var(--mute)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:500;transition:.15s}
+.seg button:hover{border-color:var(--gold)}
+.seg button.on[data-s=on]{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button.on[data-s=late]{background:var(--late);border-color:var(--late);color:#fff}
+.seg button.on[data-s=miss]{background:var(--miss);border-color:var(--miss);color:#fff}
+.seg button.on[data-s=exc]{background:var(--exc);border-color:var(--exc);color:#fff}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mods h3{font:700 16px Fraunces,serif;margin:12px 0 6px}.mods p{margin:0;color:var(--mute);font-size:13px}
+.q h3{font:700 16px Fraunces,serif}.q small{color:var(--mute)}
+.q .row{display:flex;justify-content:space-between;font-size:12px;margin:14px 0 6px}
+.note{background:#fff8e8;border:1px solid #eadcb4;color:#79612a;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:13px}
+[data-theme=dark] .note{background:#2a2713;border-color:#4a4220;color:#e6cf94}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:16px}
+.modal.on{display:grid}
+.mb{background:var(--card);border-radius:22px;width:min(480px,100%);padding:26px;box-shadow:0 30px 80px #0006;animation:up .25s ease}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:36px}
+.ov{display:none;position:fixed;inset:0;background:#0008;z-index:35}
+@media(max-width:1100px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:760px){
+.side{transform:translateX(-100%);transition:.25s}.side.open{transform:none}.ov.on{display:block}
+.main{margin-left:0}.burger{display:grid}.top{padding:0 14px}.wrap{padding:18px 14px 40px}
+.me div{display:none}.search{display:none}.hero{padding:22px}.hero h1{font-size:26px}
+.times{grid-template-columns:repeat(3,1fr)}.pr{grid-template-columns:1fr}.stats{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-<div class="app">
-
-<aside class="sidebar" id="sidebar">
- <div class="brand">
-  <img src="school-logo.webp.jpeg" alt="HUDA Matriculation School Logo" class="brand-logo">
-  <div>
-   <div class="brand-name">HUDA MATRICULATION SCHOOL</div>
-   <div class="brand-sub">STUDENT PORTAL</div>
-  </div>
- </div>
-
- <div class="nav-caption" data-en="MAIN MENU" data-ta="முதன்மை மெனு">MAIN MENU</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard"><span class="nav-icon">▦</span><span data-en="Dashboard" data-ta="முகப்புப் பலகை">Dashboard</span></button>
-  <button data-page="students"><span class="nav-icon">♙</span><span data-en="Students" data-ta="மாணவர்கள்">Students</span></button>
-  <button data-page="salah"><span class="nav-icon">☪</span><span data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</span></button>
-  <button data-page="quran"><span class="nav-icon">۞</span><span data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</span></button>
- </nav>
-
- <div class="nav-caption" data-en="MANAGEMENT" data-ta="நிர்வாகம்">MANAGEMENT</div>
- <nav class="nav">
-  <button data-page="teachers"><span class="nav-icon">♧</span><span data-en="Teachers" data-ta="ஆசிரியர்கள்">Teachers</span></button>
-  <button data-page="parents"><span class="nav-icon">♙</span><span data-en="Parents" data-ta="பெற்றோர்கள்">Parents</span></button>
-  <button data-page="reports"><span class="nav-icon">▤</span><span data-en="Reports" data-ta="அறிக்கைகள்">Reports</span></button>
-  <button data-page="settings"><span class="nav-icon">⚙</span><span data-en="Settings" data-ta="அமைப்புகள்">Settings</span></button>
- </nav>
-
- <div class="sidebar-bottom">
-  <strong>HUDA MATRICULATION SCHOOL</strong><br>
-  Panruti · Islamic Department<br>
-  Knowledge · Faith · Character
- </div>
+<aside class="side" id="side">
+ <div class="brand"><img class="logo" src="school-logo.webp.jpeg" alt="HUDA logo" onerror="this.style.visibility='hidden'"><div><b>HUDA Matriculation School</b><small id="bsub"></small></div></div>
+ <div id="nav"></div>
+ <div class="verse"><span class="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</span><span id="vtxt"></span></div>
 </aside>
-
-<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-
+<div class="ov" id="ov"></div>
 <main class="main">
-<header class="topbar">
- <div class="top-left">
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  <div>
-   <div class="top-title" id="topTitle">Dashboard</div>
-   <div class="top-sub" data-en="HUDA Matriculation School · Student Management" data-ta="ஹுதா மெட்ரிகுலேஷன் பள்ளி · மாணவர் மேலாண்மை">HUDA Matriculation School · Student Management</div>
-  </div>
- </div>
- <div class="top-actions">
-  <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">தமிழ்</button>
-  <div class="profile">
-   <div class="avatar">A</div>
-   <div class="profile-text"><strong>Administrator</strong><small>Preview Mode</small></div>
-  </div>
- </div>
-</header>
-
-<div class="content">
-
-<section class="page-view active" id="page-dashboard">
- <div class="welcome">
-  <div class="welcome-kicker">HUDA MATRICULATION SCHOOL · PANRUTI</div>
-  <h1 data-en="Assalamu Alaikum!" data-ta="அஸ்ஸலாமு அலைக்கும்!">Assalamu Alaikum!</h1>
-  <p data-en="Welcome to the HUDA Matriculation School Student Portal." data-ta="ஹுதா மெட்ரிகுலேஷன் பள்ளி மாணவர் தளத்திற்கு உங்களை வரவேற்கிறோம்.">Welcome to the HUDA Matriculation School Student Portal.</p>
-  <div class="welcome-bottom">
-   <span class="demo-label" data-en="DEMO PREVIEW" data-ta="மாதிரி முன்னோட்டம்">DEMO PREVIEW</span>
-   <span class="welcome-note" data-en="Sample interface · Secure setup pending" data-ta="மாதிரி இடைமுகம் · பாதுகாப்பு அமைப்பு நிலுவையில்">Sample interface · Secure setup pending</span>
-  </div>
- </div>
-
- <div class="section-head">
-  <h2 data-en="Dashboard Overview" data-ta="முகப்புப் பலகைச் சுருக்கம்">Dashboard Overview</h2>
-  <span data-en="System preview" data-ta="அமைப்பு முன்னோட்டம்">System preview</span>
- </div>
-
- <div class="stats">
-  <div class="stat"><div class="stat-icon">♙</div><div class="stat-label" data-en="Total Students" data-ta="மொத்த மாணவர்கள்">Total Students</div><div class="stat-value">—</div><div class="stat-note" data-en="Awaiting school data" data-ta="பள்ளித் தரவு நிலுவையில்">Awaiting school data</div></div>
-  <div class="stat"><div class="stat-icon">☪</div><div class="stat-label" data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</div><div class="stat-value">—</div><div class="stat-note" data-en="Database connection pending" data-ta="தரவுத்தள இணைப்பு நிலுவையில்">Database connection pending</div></div>
-  <div class="stat"><div class="stat-icon">۞</div><div class="stat-label" data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</div><div class="stat-value">—</div><div class="stat-note" data-en="Database connection pending" data-ta="தரவுத்தள இணைப்பு நிலுவையில்">Database connection pending</div></div>
-  <div class="stat"><div class="stat-icon">♧</div><div class="stat-label" data-en="Teachers" data-ta="ஆசிரியர்கள்">Teachers</div><div class="stat-value">—</div><div class="stat-note" data-en="Setup pending" data-ta="அமைப்பு நிலுவையில்">Setup pending</div></div>
- </div>
-
- <div class="dashboard-grid">
-  <div class="panel">
-   <h3 data-en="Portal Modules" data-ta="தளத்தின் பிரிவுகள்">Portal Modules</h3>
-   <div class="panel-desc" data-en="Key areas of Islamic student development." data-ta="மாணவர்களின் இஸ்லாமியக் கல்வி வளர்ச்சியின் முக்கியப் பிரிவுகள்.">Key areas of Islamic student development.</div>
-   <div class="activity">
-    <div class="activity-icon">♙</div>
-    <div><strong data-en="Student Management" data-ta="மாணவர் மேலாண்மை">Student Management</strong><small data-en="Classes, sections and student profiles" data-ta="வகுப்புகள், பிரிவுகள் மற்றும் மாணவர் விவரங்கள்">Classes, sections and student profiles</small></div>
-    <span class="status">Planned</span>
-   </div>
-   <div class="activity">
-    <div class="activity-icon">☪</div>
-    <div><strong data-en="Daily Salah Tracking" data-ta="தினசரி தொழுகைப் பதிவு">Daily Salah Tracking</strong><small data-en="Five daily prayers and their status" data-ta="ஐந்து நேரத் தொழுகைகள் மற்றும் அவற்றின் நிலை">Five daily prayers and their status</small></div>
-    <span class="status">Planned</span>
-   </div>
-   <div class="activity">
-    <div class="activity-icon">۞</div>
-    <div><strong data-en="Quran Learning Progress" data-ta="குர்ஆன் கற்றல் முன்னேற்றம்">Quran Learning Progress</strong><small data-en="Reading, Hifz and revision" data-ta="ஓதுதல், ஹிஃப்ழ் மற்றும் மீள்பார்வை">Reading, Hifz and revision</small></div>
-    <span class="status">Planned</span>
-   </div>
-  </div>
-
-  <div class="panel">
-   <h3 data-en="Quick Access" data-ta="விரைவு அணுகல்">Quick Access</h3>
-   <div class="panel-desc" data-en="Go directly to a portal module." data-ta="தளத்தின் தேவையான பிரிவிற்குச் செல்லுங்கள்.">Go directly to a portal module.</div>
-   <div class="quick-grid">
-    <button class="quick" onclick="showPage('students')"><span class="quick-icon">♙</span><strong data-en="Students" data-ta="மாணவர்கள்">Students</strong><small data-en="Student directory" data-ta="மாணவர் பட்டியல்">Student directory</small></button>
-    <button class="quick" onclick="showPage('salah')"><span class="quick-icon">☪</span><strong data-en="Salah Records" data-ta="தொழுகைப் பதிவுகள்">Salah Records</strong><small data-en="Daily prayer tracking" data-ta="தினசரி தொழுகைப் பதிவு">Daily prayer tracking</small></button>
-    <button class="quick" onclick="showPage('quran')"><span class="quick-icon">۞</span><strong data-en="Quran Records" data-ta="குர்ஆன் பதிவுகள்">Quran Records</strong><small data-en="Learning progress" data-ta="கற்றல் முன்னேற்றம்">Learning progress</small></button>
-    <button class="quick" onclick="showPage('reports')"><span class="quick-icon">▤</span><strong data-en="Reports" data-ta="அறிக்கைகள்">Reports</strong><small data-en="Progress summaries" data-ta="முன்னேற்றச் சுருக்கம்">Progress summaries</small></button>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="page-view" id="page-students">
- <div class="page-intro"><h1 data-en="Student Management" data-ta="மாணவர் மேலாண்மை">Student Management</h1><p data-en="Organise students by class and section." data-ta="வகுப்பு மற்றும் பிரிவு வாரியாக மாணவர்களை ஒழுங்குபடுத்துங்கள்.">Organise students by class and section.</p></div>
- <div class="notice" data-en="Student profiles will be activated after secure database setup. No real student information is stored in this preview." data-ta="பாதுகாப்பான தரவுத்தள அமைப்புக்குப் பிறகு மாணவர் விவரங்கள் செயல்படுத்தப்படும். இந்த முன்னோட்டத்தில் உண்மையான மாணவர் தகவல்கள் சேமிக்கப்படவில்லை.">Student profiles will be activated after secure database setup. No real student information is stored in this preview.</div>
- <div class="table-wrap"><table><thead><tr><th>CLASS</th><th>SECTION</th><th>STUDENT RECORDS</th><th>STATUS</th></tr></thead><tbody>
- <tr><td>LKG</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
- <tr><td>UKG</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
- <tr><td>1st Standard</td><td>—</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
- <tr><td>2nd–10th Standard</td><td>A / B</td><td>Not configured</td><td><span class="pill">Pending setup</span></td></tr>
- </tbody></table></div>
-</section>
-
-<section class="page-view" id="page-salah">
- <div class="page-intro"><h1 data-en="Daily Salah Records" data-ta="தினசரி தொழுகைப் பதிவுகள்">Daily Salah Records</h1><p data-en="Track the five daily prayers with clear status options." data-ta="ஐந்து நேரத் தொழுகைகளையும் தெளிவான நிலைகளுடன் பதிவு செய்யுங்கள்.">Track the five daily prayers with clear status options.</p></div>
- <div class="notice" data-en="Parents and teachers will be able to submit records after secure login and database setup." data-ta="பாதுகாப்பான உள்நுழைவு மற்றும் தரவுத்தள அமைப்புக்குப் பிறகு பெற்றோர்களும் ஆசிரியர்களும் பதிவுகளைச் சமர்ப்பிக்கலாம்.">Parents and teachers will be able to submit records after secure login and database setup.</div>
- <div class="module-grid">
-  <div class="module"><div class="module-symbol">🌅</div><h3>Fajr</h3><p>Morning prayer record</p></div>
-  <div class="module"><div class="module-symbol">☀</div><h3>Dhuhr</h3><p>Midday prayer record</p></div>
-  <div class="module"><div class="module-symbol">◉</div><h3>Asr</h3><p>Afternoon prayer record</p></div>
-  <div class="module"><div class="module-symbol">🌇</div><h3>Maghrib</h3><p>Sunset prayer record</p></div>
-  <div class="module"><div class="module-symbol">☾</div><h3>Isha</h3><p>Night prayer record</p></div>
- </div>
- <div class="panel" style="margin-top:16px">
-  <h3>Prayer Status Options</h3>
-  <div class="activity"><div><strong>Performed on time</strong><small>நேரத்தில் தொழப்பட்டது</small></div></div>
-  <div class="activity"><div><strong>Performed late</strong><small>தாமதமாக தொழப்பட்டது</small></div></div>
-  <div class="activity"><div><strong>Missed</strong><small>தொழப்படவில்லை</small></div></div>
-  <div class="activity"><div><strong>Excused</strong><small>சலுகை நிலை</small></div></div>
- </div>
-</section>
-
-<section class="page-view" id="page-quran">
- <div class="page-intro"><h1 data-en="Quran Learning Records" data-ta="குர்ஆன் கற்றல் பதிவுகள்">Quran Learning Records</h1><p data-en="Monitor reading, memorisation and revision progress." data-ta="ஓதுதல், மனனம் மற்றும் மீள்பார்வை முன்னேற்றத்தைக் கண்காணிக்கவும்.">Monitor reading, memorisation and revision progress.</p></div>
- <div class="notice" data-en="Parents and teachers will be able to submit Quran records, with teacher feedback and verification." data-ta="பெற்றோர்களும் ஆசிரியர்களும் குர்ஆன் பதிவுகளைச் சமர்ப்பிக்கலாம். ஆசிரியர் கருத்துகளும் சரிபார்ப்பும் இடம்பெறும்.">Parents and teachers will be able to submit Quran records, with teacher feedback and verification.</div>
- <div class="module-grid">
-  <div class="module"><div class="module-symbol">📖</div><h3>Quran Reading</h3><p>Surah, starting and ending ayah, reading quality and Tajweed.</p></div>
-  <div class="module"><div class="module-symbol">✦</div><h3>Hifz – Memorisation</h3><p>New memorisation, completed portion and assessment.</p></div>
-  <div class="module"><div class="module-symbol">↻</div><h3>Revision – Muraja'ah</h3><p>Previously memorised portions and revision progress.</p></div>
-  <div class="module"><div class="module-symbol">✓</div><h3>Teacher Assessment</h3><p>Feedback, corrections, mistakes and verification.</p></div>
- </div>
-</section>
-
-<section class="page-view" id="page-teachers">
- <div class="page-intro"><h1 data-en="Teacher Management" data-ta="ஆசிரியர் மேலாண்மை">Teacher Management</h1><p data-en="Teacher accounts, assigned classes and progress review." data-ta="ஆசிரியர் கணக்குகள், ஒதுக்கப்பட்ட வகுப்புகள் மற்றும் முன்னேற்ற ஆய்வு.">Teacher accounts, assigned classes and progress review.</p></div>
- <div class="notice">Teacher accounts and class permissions will be configured securely in the next development stage.</div>
- <div class="panel empty-state">Teacher management will be activated after database setup.</div>
-</section>
-
-<section class="page-view" id="page-parents">
- <div class="page-intro"><h1 data-en="Parent Management" data-ta="பெற்றோர் மேலாண்மை">Parent Management</h1><p data-en="Parent ID accounts and linked children." data-ta="பெற்றோர் அடையாளக் கணக்குகள் மற்றும் இணைக்கப்பட்ட குழந்தைகள்.">Parent ID accounts and linked children.</p></div>
- <div class="notice">Parent login will use a Parent ID and password. One parent account can be securely linked to multiple children.</div>
- <div class="panel"><h3>Parent Portal Access</h3><div class="panel-desc">Parent ID · Password · Linked children</div><div class="empty-state">Parent accounts will be created after secure authentication is configured.</div></div>
-</section>
-
-<section class="page-view" id="page-reports">
- <div class="page-intro"><h1 data-en="Reports & Progress" data-ta="அறிக்கைகள் மற்றும் முன்னேற்றம்">Reports & Progress</h1><p data-en="Review student development and learning progress." data-ta="மாணவர்களின் வளர்ச்சி மற்றும் கற்றல் முன்னேற்றத்தைப் பார்வையிடுங்கள்.">Review student development and learning progress.</p></div>
- <div class="notice">Reports will be generated from verified records only. This preview does not contain actual student statistics.</div>
- <div class="module-grid">
-  <div class="module"><div class="module-symbol">☪</div><h3>Salah Reports</h3><p>Daily and monthly prayer records.</p></div>
-  <div class="module"><div class="module-symbol">۞</div><h3>Quran Reports</h3><p>Reading, Hifz and revision progress.</p></div>
-  <div class="module"><div class="module-symbol">♙</div><h3>Student Reports</h3><p>Individual student progress summaries.</p></div>
-  <div class="module"><div class="module-symbol">✓</div><h3>Teacher Verification</h3><p>Pending, verified and correction records.</p></div>
- </div>
-</section>
-
-<section class="page-view" id="page-settings">
- <div class="page-intro"><h1 data-en="Portal Settings" data-ta="தள அமைப்புகள்">Portal Settings</h1><p data-en="School information and portal configuration." data-ta="பள்ளித் தகவல்கள் மற்றும் தள அமைப்பு.">School information and portal configuration.</p></div>
- <div class="panel">
-  <h3>HUDA MATRICULATION SCHOOL</h3>
-  <div class="panel-desc">Panruti · Islamic Department · Student Portal</div>
-  <div class="activity"><div><strong>Languages</strong><small>English and Tamil</small></div><span class="status ready">Enabled</span></div>
-  <div class="activity"><div><strong>Authentication</strong><small>Secure login setup pending</small></div><span class="status">Pending</span></div>
-  <div class="activity"><div><strong>Database</strong><small>Database connection pending</small></div><span class="status">Pending</span></div>
- </div>
-</section>
-
-<div class="footer">HUDA MATRICULATION SCHOOL · STUDENT PORTAL · PANRUTI</div>
-</div>
+ <header class="top">
+  <button class="ib burger" id="burger" aria-label="Menu">☰</button>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gs" placeholder="" autocomplete="off"></div>
+  <div class="sp"></div>
+  <button class="ib" id="theme" aria-label="Theme">◐</button>
+  <button class="ib" id="lang"></button>
+  <div class="me"><div class="av">A</div><div><b id="meName"></b><small id="meRole"></small></div></div>
+ </header>
+ <div class="wrap" id="view"></div>
 </main>
-</div>
+<div class="modal" id="modal"><div class="mb" id="mb"></div></div>
 
 <script>
-let currentLanguage="en";
+const T={en:{
+sub:"Student Portal · Panruti",verse:"“My Lord, increase me in knowledge.”",ph:"Search students…",admin:"Administrator",prev:"Preview mode",
+main:"Main",mgmt:"Management",dashboard:"Dashboard",students:"Students",salah:"Salah records",quran:"Quran records",teachers:"Teachers",parents:"Parents",reports:"Reports",settings:"Settings",
+hi:"Assalamu Alaikum",wel:"Track every student’s prayers and Quran progress in one calm, clear place.",demo:"Sample data for preview",next:"Next prayer",
+s1:"Total students",s2:"Salah this week",s3:"Quran sessions",s4:"Teachers",wk:"Weekly prayer completion",wks:"Share of prayers performed on time",
+qp:"Quran progress",qps:"Overall class average",recent:"Recent activity",ontime:"On time",late:"Late",miss:"Missed",exc:"Excused",
+fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",
+stuT:"Students",stuS:"Browse students by class and section.",add:"Add student",all:"All classes",name:"Student",cls:"Class",sec:"Section",sal:"Salah",qur:"Quran",para:"Current para",
+salT:"Daily salah record",salS:"Mark each prayer for the selected student.",today:"Today",save:"Save record",saved:"Record saved",
+quT:"Quran learning records",quS:"Reading, memorisation and revision at a glance.",read:"Reading",hifz:"Hifz",rev:"Revision",tj:"Tajweed",
+soon:"Available after secure setup",soonD:"Sign-in and database connection are the next steps.",close:"Close",
+teT:"Teachers",teS:"Accounts, assigned classes and verification.",paT:"Parents",paS:"Parent ID sign-in with linked children.",reT:"Reports",reS:"Summaries built from verified records only.",seT:"Settings",seS:"School details and portal setup.",
+r1:"Salah reports",r1d:"Daily and monthly prayer records.",r2:"Quran reports",r2d:"Reading, Hifz and revision progress.",r3:"Student reports",r3d:"Individual progress summaries.",r4:"Teacher verification",r4d:"Pending, verified and correction records.",
+t1:"Teacher accounts",t1d:"Create accounts and assign classes.",t2:"Verification queue",t2d:"Review records submitted by parents.",
+p1:"Parent sign-in",p1d:"One Parent ID can link to many children.",p2:"Daily submissions",p2d:"Parents record salah and Quran at home.",
+e1:"Languages",e1d:"English and Tamil are on.",e2:"Authentication",e2d:"Secure sign-in not set up yet.",e3:"Database",e3d:"Not connected yet.",
+act1:"Salah marked for Class 5B",act2:"Hifz revision verified",act3:"New reading record submitted",pend:"Pending",done:"Done"},
+ta:{sub:"மாணவர் தளம் · பண்ருட்டி",verse:"“என் இறைவா! என் கல்வியை அதிகப்படுத்துவாயாக.”",ph:"மாணவர்களைத் தேடுங்கள்…",admin:"நிர்வாகி",prev:"முன்னோட்ட நிலை",
+main:"முதன்மை",mgmt:"நிர்வாகம்",dashboard:"முகப்பு",students:"மாணவர்கள்",salah:"தொழுகைப் பதிவுகள்",quran:"குர்ஆன் பதிவுகள்",teachers:"ஆசிரியர்கள்",parents:"பெற்றோர்கள்",reports:"அறிக்கைகள்",settings:"அமைப்புகள்",
+hi:"அஸ்ஸலாமு அலைக்கும்",wel:"மாணவர்களின் தொழுகை மற்றும் குர்ஆன் முன்னேற்றத்தை ஒரே இடத்தில் எளிதாகக் கண்காணியுங்கள்.",demo:"முன்னோட்டத்திற்கான மாதிரித் தரவு",next:"அடுத்த தொழுகை",
+s1:"மொத்த மாணவர்கள்",s2:"இவ்வார தொழுகை",s3:"குர்ஆன் பாடங்கள்",s4:"ஆசிரியர்கள்",wk:"வார தொழுகை நிறைவு",wks:"நேரத்தில் தொழப்பட்ட தொழுகைகளின் விகிதம்",
+qp:"குர்ஆன் முன்னேற்றம்",qps:"வகுப்பு சராசரி",recent:"சமீபத்திய செயல்பாடுகள்",ontime:"நேரத்தில்",late:"தாமதம்",miss:"தவறியது",exc:"சலுகை",
+fajr:"ஃபஜ்ர்",dhuhr:"ளுஹர்",asr:"அஸ்ர்",maghrib:"மஃரிப்",isha:"இஷா",
+stuT:"மாணவர்கள்",stuS:"வகுப்பு மற்றும் பிரிவு வாரியாகப் பாருங்கள்.",add:"மாணவரைச் சேர்",all:"அனைத்து வகுப்புகள்",name:"மாணவர்",cls:"வகுப்பு",sec:"பிரிவு",sal:"தொழுகை",qur:"குர்ஆன்",para:"தற்போதைய ஜுஸ்உ",
+salT:"தினசரி தொழுகைப் பதிவு",salS:"தேர்ந்தெடுத்த மாணவருக்கு ஒவ்வொரு தொழுகையையும் குறிக்கவும்.",today:"இன்று",save:"பதிவைச் சேமி",saved:"பதிவு சேமிக்கப்பட்டது",
+quT:"குர்ஆன் கற்றல் பதிவுகள்",quS:"ஓதுதல், மனனம், மீள்பார்வை ஒரே பார்வையில்.",read:"ஓதுதல்",hifz:"ஹிஃப்ழ்",rev:"மீள்பார்வை",tj:"தஜ்வீத்",
+soon:"பாதுகாப்பு அமைப்புக்குப் பின் கிடைக்கும்",soonD:"உள்நுழைவு மற்றும் தரவுத்தள இணைப்பு அடுத்த படிகள்.",close:"மூடு",
+teT:"ஆசிரியர்கள்",teS:"கணக்குகள், ஒதுக்கப்பட்ட வகுப்புகள், சரிபார்ப்பு.",paT:"பெற்றோர்கள்",paS:"பெற்றோர் ஐடி மூலம் உள்நுழைவு, இணைக்கப்பட்ட குழந்தைகள்.",reT:"அறிக்கைகள்",reS:"சரிபார்க்கப்பட்ட பதிவுகளிலிருந்து மட்டும்.",seT:"அமைப்புகள்",seS:"பள்ளி விவரங்கள் மற்றும் தள அமைப்பு.",
+r1:"தொழுகை அறிக்கைகள்",r1d:"தினசரி, மாதாந்திர பதிவுகள்.",r2:"குர்ஆன் அறிக்கைகள்",r2d:"ஓதுதல், ஹிஃப்ழ், மீள்பார்வை.",r3:"மாணவர் அறிக்கைகள்",r3d:"தனிப்பட்ட முன்னேற்றச் சுருக்கம்.",r4:"ஆசிரியர் சரிபார்ப்பு",r4d:"நிலுவை, சரிபார்க்கப்பட்ட, திருத்தப் பதிவுகள்.",
+t1:"ஆசிரியர் கணக்குகள்",t1d:"கணக்குகள் உருவாக்கி வகுப்புகளை ஒதுக்குங்கள்.",t2:"சரிபார்ப்பு வரிசை",t2d:"பெற்றோர் சமர்ப்பித்த பதிவுகளை ஆய்வு செய்யுங்கள்.",
+p1:"பெற்றோர் உள்நுழைவு",p1d:"ஒரு பெற்றோர் ஐடியில் பல குழந்தைகளை இணைக்கலாம்.",p2:"தினசரி சமர்ப்பிப்பு",p2d:"வீட்டில் தொழுகை, குர்ஆனைப் பெற்றோர் பதிவு செய்வர்.",
+e1:"மொழிகள்",e1d:"ஆங்கிலம், தமிழ் இயக்கத்தில்.",e2:"அங்கீகாரம்",e2d:"பாதுகாப்பு உள்நுழைவு இன்னும் அமைக்கப்படவில்லை.",e3:"தரவுத்தளம்",e3d:"இன்னும் இணைக்கப்படவில்லை.",
+act1:"5B வகுப்பிற்குத் தொழுகை குறிக்கப்பட்டது",act2:"ஹிஃப்ழ் மீள்பார்வை சரிபார்க்கப்பட்டது",act3:"புதிய ஓதுதல் பதிவு சமர்ப்பிக்கப்பட்டது",pend:"நிலுவை",done:"முடிந்தது"}};
 
-function showPage(page){
- document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
- const target=document.getElementById("page-"+page);
- if(target) target.classList.add("active");
+const ICON={dashboard:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>',students:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-2-5-4-5.5"/>',salah:'<path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/>',quran:'<path d="M4 4h7a3 3 0 013 3v14a2 2 0 00-2-2H4zM20 4h-6M20 4v15h-6"/>',teachers:'<path d="M12 3L2 8l10 5 10-5zM6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/>',parents:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',reports:'<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-3"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+const P1=['dashboard','students','salah','quran'],P2=['teachers','parents','reports','settings'];
+const PR=['fajr','dhuhr','asr','maghrib','isha'],PT=['05:02','12:11','15:31','18:04','19:17'];
+const ST=[['Muhammad Irfan','3','A',92,6,'Juz 3'],['Aisha Fathima','5','B',97,14,'Juz 9'],['Abdullah Rahman','6','A',81,9,'Juz 5'],['Zainab Begum','4','B',88,11,'Juz 7'],['Yusuf Ali','8','A',74,18,'Juz 12'],['Maryam Sulthana','7','B',95,22,'Juz 15'],['Ibrahim Khalil','5','A',69,5,'Juz 2'],['Hafsa Nazreen','9','A',90,26,'Juz 20']].map((s,i)=>({id:i,name:s[0],cls:s[1],sec:s[2],sal:s[3],qur:Math.round(s[4]/30*100),juz:s[5],pr:s[4]}));
+const S={page:'dashboard',lang:'en',theme:'light',q:'',cls:'all',sid:0,rec:{}};
+ST.forEach(s=>S.rec[s.id]=PR.map((_,i)=>['on','on','late','on','exc'][(i+s.id)%5]));
+const t=k=>(T[S.lang][k]||T.en[k]||k);
+const $=id=>document.getElementById(id);
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
 
- document.querySelectorAll(".nav button").forEach(btn=>{
-  btn.classList.toggle("active",btn.dataset.page===page);
- });
+function spark(a){const m=Math.max(...a),n=Math.min(...a),p=a.map((v,i)=>`${i*100/(a.length-1)},${30-(v-n)/(m-n||1)*26}`).join(' ');return `<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="#c9a75c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function ring(p,c){const r=54,L=2*Math.PI*r;return `<div class="ring"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--soft)" stroke-width="13"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 70 70)"/></svg><b>${p}%</b></div>`}
+function head(a,b,extra=''){return `<div class="phead"><div><h1>${t(a)}</h1><p>${t(b)}</p></div>${extra}</div>`}
 
- const active=document.querySelector('.nav button[data-page="'+page+'"]');
- document.getElementById("topTitle").innerText=active?active.innerText.trim():"Dashboard";
+function nextIdx(){const d=new Date(),m=d.getHours()*60+d.getMinutes();const i=PT.findIndex(x=>{const[h,mm]=x.split(':');return h*60+ +mm>m});return i<0?0:i}
+function dash(){const ni=nextIdx(),w=[88,92,85,95,90,97];const D=['M','T','W','T','F','S'];
+return `<section class="hero"><div><span class="tag"><i></i>${t('demo')}</span><h1 style="margin-top:16px">${t('hi')}</h1><p>${t('wel')}</p><div class="clock" id="clk"></div><small style="color:#b9d0c6">${t('next')}: ${t(PR[ni])} · ${PT[ni]}</small></div>
+<div class="times">${PR.map((p,i)=>`<div class="pt ${i==ni?'next':''}"><small>${t(p)}</small><b>${PT[i]}</b></div>`).join('')}</div></section>
+<div class="stats">
+<div class="card stat"><small>${t('s1')}</small><div class="v">—</div><div class="d">${ST.length} · ${t('demo')}</div>${spark([3,4,4,6,5,7,8])}</div>
+<div class="card stat"><small>${t('s2')}</small><div class="v">91%</div><div class="d">▲ 4%</div>${spark([80,84,83,88,87,91])}</div>
+<div class="card stat"><small>${t('s3')}</small><div class="v">128</div><div class="d">▲ 12</div>${spark([20,32,28,40,38,52])}</div>
+<div class="card stat"><small>${t('s4')}</small><div class="v">—</div><div class="d" style="color:var(--mute)">${t('pend')}</div>${spark([1,1,2,2,3,3])}</div></div>
+<div class="grid2"><div class="card"><div class="ch"><div><h3>${t('wk')}</h3><small>${t('wks')}</small></div></div>
+<div class="bars">${w.map((v,i)=>`<div class="bar"><div style="height:${v}%"><span>${v}</span></div><small>${D[i]}</small></div>`).join('')}</div></div>
+<div class="card"><div class="ch"><div><h3>${t('qp')}</h3><small>${t('qps')}</small></div></div>${ring(58,'var(--gold)')}
+<div class="leg"><div><span><i class="dot" style="background:var(--gold)"></i>${t('read')}</span><b>74%</b></div><div><span><i class="dot" style="background:var(--g3)"></i>${t('hifz')}</span><b>48%</b></div><div><span><i class="dot" style="background:var(--exc)"></i>${t('rev')}</span><b>52%</b></div></div></div></div>
+<div class="card" style="margin-top:16px"><div class="ch"><h3>${t('recent')}</h3></div>
+<div class="act"><div class="ic">☪</div><div><b>${t('act1')}</b><small>08:10</small></div><span class="chip">${t('done')}</span></div>
+<div class="act"><div class="ic">۞</div><div><b>${t('act2')}</b><small>09:25</small></div><span class="chip">${t('done')}</span></div>
+<div class="act"><div class="ic">▤</div><div><b>${t('act3')}</b><small>10:40</small></div><span class="chip w">${t('pend')}</span></div></div>`}
 
- if(window.innerWidth<=700){
-  document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("overlay").classList.remove("show");
- }
- window.scrollTo({top:0,behavior:"smooth"});
-}
+function stu(){const L=ST.filter(s=>(S.cls=='all'||s.cls==S.cls)&&s.name.toLowerCase().includes(S.q.toLowerCase()));
+const opts=['all',...new Set(ST.map(s=>s.cls))].map(c=>`<option value="${c}" ${S.cls==c?'selected':''}>${c=='all'?t('all'):t('cls')+' '+c}</option>`).join('');
+return head('stuT','stuS',`<button class="btn" data-act="soon">+ ${t('add')}</button>`)+`<div class="note">${t('demo')}</div><div class="tools"><input id="sq" value="${S.q}" placeholder="${t('ph')}"><select id="sc">${opts}</select></div>
+<div class="card tw"><table><thead><tr><th>${t('name')}</th><th>${t('cls')}</th><th>${t('sal')}</th><th>${t('qur')}</th><th>${t('para')}</th></tr></thead><tbody>
+${L.map(s=>`<tr data-act="open" data-id="${s.id}"><td><div class="who"><div class="av">${ini(s.name)}</div><b>${s.name}</b></div></td><td>${s.cls}-${s.sec}</td><td><div class="pb"><i style="width:${s.sal}%"></i></div><small>${s.sal}%</small></td><td><div class="pb"><i style="width:${s.qur}%"></i></div><small>${s.qur}%</small></td><td><span class="chip">${s.juz}</span></td></tr>`).join('')}</tbody></table></div>`}
 
-document.querySelectorAll(".nav button").forEach(btn=>{
- btn.addEventListener("click",()=>showPage(btn.dataset.page));
+function sal(){const s=ST[S.sid],r=S.rec[s.id],c=k=>r.filter(x=>x==k).length;
+return head('salT','salS',`<select class="ib" id="ss" style="padding:0 14px">${ST.map(x=>`<option value="${x.id}" ${x.id==S.sid?'selected':''}>${x.name}</option>`).join('')}</select>`)+
+`<div class="grid2" style="margin-top:0"><div class="card"><div class="ch"><div><h3>${t('today')}</h3><small>${s.name} · ${t('cls')} ${s.cls}-${s.sec}</small></div></div>
+${PR.map((p,i)=>`<div class="pr"><div><h3>${t(p)}</h3><small>${PT[i]}</small></div><div class="seg">${[['on','ontime'],['late','late'],['miss','miss'],['exc','exc']].map(([k,l])=>`<button data-act="mark" data-i="${i}" data-s="${k}" class="${r[i]==k?'on':''}">${t(l)}</button>`).join('')}</div></div>`).join('')}
+<div style="margin-top:16px"><button class="btn" data-act="save">${t('save')}</button></div></div>
+<div class="card"><div class="ch"><h3>${t('today')}</h3></div>${ring(Math.round((c('on')+c('exc'))/5*100),'var(--ok)')}
+<div class="leg">${[['on','ontime','--ok'],['late','late','--late'],['miss','miss','--miss'],['exc','exc','--exc']].map(([k,l,v])=>`<div><span><i class="dot" style="background:var(${v})"></i>${t(l)}</span><b>${c(k)}</b></div>`).join('')}</div></div></div>`}
+
+function qur(){return head('quT','quS')+`<div class="note">${t('demo')}</div><div class="grid3" style="margin-top:0">${ST.map(s=>`<div class="card q"><div class="who"><div class="av">${ini(s.name)}</div><div><h3>${s.name}</h3><small>${t('cls')} ${s.cls}-${s.sec} · ${s.juz}</small></div></div>
+${[['read',Math.min(100,s.qur+30)],['hifz',s.qur],['rev',Math.max(10,s.qur-12)]].map(([l,v])=>`<div class="row"><span>${t(l)}</span><b>${v}%</b></div><div class="pb"><i style="width:${v}%"></i></div>`).join('')}</div>`).join('')}</div>`}
+
+function mods(title,sub,items,sets){return head(title,sub)+`<div class="note">${t('soonD')}</div><div class="mods">${items.map(([a,b,sy])=>`<div class="card"><div class="ic">${sy}</div><h3>${t(a)}</h3><p>${t(b)}</p></div>`).join('')}</div>`}
+const PAGES={dashboard:dash,students:stu,salah:sal,quran:qur,
+teachers:()=>mods('teT','teS',[['t1','t1d','♧'],['t2','t2d','✓']]),
+parents:()=>mods('paT','paS',[['p1','p1d','♙'],['p2','p2d','✎']]),
+reports:()=>mods('reT','reS',[['r1','r1d','☪'],['r2','r2d','۞'],['r3','r3d','♙'],['r4','r4d','✓']]),
+settings:()=>mods('seT','seS',[['e1','e1d','A'],['e2','e2d','🔒'],['e3','e3d','▤']])};
+
+function nav(){const b=k=>`<button class="${S.page==k?'on':''}" data-go="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t(k)}</button>`;
+$('nav').innerHTML=`<div class="grp">${t('main')}</div><nav class="nav">${P1.map(b).join('')}</nav><div class="grp">${t('mgmt')}</div><nav class="nav">${P2.map(b).join('')}</nav>`}
+function shell(){document.documentElement.lang=S.lang;document.documentElement.dataset.theme=S.theme;
+$('bsub').textContent=t('sub');$('vtxt').textContent=t('verse');$('gs').placeholder=t('ph');$('meName').textContent=t('admin');$('meRole').textContent=t('prev');$('lang').textContent=S.lang=='en'?'தமிழ்':'EN';nav()}
+function render(){shell();$('view').innerHTML=PAGES[S.page]();tick()}
+function tick(){const c=$('clk');if(c)c.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+setInterval(tick,15000);
+function modal(h){$('mb').innerHTML=h+`<div style="margin-top:18px;text-align:right"><button class="btn o" data-act="close">${t('close')}</button></div>`;$('modal').classList.add('on')}
+function toast(m){modal(`<h3 style="font:700 18px Fraunces,serif">${m}</h3>`)}
+function go(p){S.page=p;render();$('side').classList.remove('open');$('ov').classList.remove('on');scrollTo({top:0})}
+
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+const a=e.target.closest('[data-act]');
+if(e.target==$('modal'))return $('modal').classList.remove('on');
+if(!a)return;const d=a.dataset;
+if(d.act=='close')$('modal').classList.remove('on');
+if(d.act=='mark'){S.rec[S.sid][d.i]=d.s;render()}
+if(d.act=='save')toast(t('saved'));
+if(d.act=='soon')modal(`<h3 style="font:700 18px Fraunces,serif">${t('soon')}</h3><p style="color:var(--mute)">${t('soonD')}</p>`);
+if(d.act=='open'){const s=ST[d.id];modal(`<div class="who"><div class="av" style="width:52px;height:52px;font-size:18px">${ini(s.name)}</div><div><h3 style="font:700 20px Fraunces,serif">${s.name}</h3><small style="color:var(--mute)">${t('cls')} ${s.cls}-${s.sec}</small></div></div>
+<div class="row" style="display:flex;justify-content:space-between;margin:20px 0 6px"><span>${t('sal')}</span><b>${s.sal}%</b></div><div class="pb"><i style="width:${s.sal}%"></i></div>
+<div class="row" style="display:flex;justify-content:space-between;margin:16px 0 6px"><span>${t('qur')} · ${s.juz}</span><b>${s.qur}%</b></div><div class="pb"><i style="width:${s.qur}%"></i></div>`)}
 });
-
-function toggleMenu(){
- document.getElementById("sidebar").classList.toggle("open");
- document.getElementById("overlay").classList.toggle("show");
-}
-
-function toggleLanguage(){
- currentLanguage=currentLanguage==="en"?"ta":"en";
- document.documentElement.lang=currentLanguage;
-
- document.querySelectorAll("[data-en]").forEach(el=>{
-  el.innerText=el.dataset[currentLanguage];
- });
-
- document.getElementById("langBtn").innerText=currentLanguage==="en"?"தமிழ்":"English";
-
- const active=document.querySelector(".nav button.active");
- if(active) document.getElementById("topTitle").innerText=active.innerText.trim();
-}
+document.addEventListener('input',e=>{if(e.target.id=='sq'||e.target.id=='gs'){S.q=e.target.value;if(S.page!='students'){S.page='students'}const p=e.target.selectionStart,id=e.target.id;render();const n=$(id=='gs'?'gs':'sq');n.focus();try{n.setSelectionRange(p,p)}catch(_){}if(id=='gs')$('gs').value=S.q}});
+document.addEventListener('change',e=>{if(e.target.id=='sc'){S.cls=e.target.value;render()}if(e.target.id=='ss'){S.sid=+e.target.value;render()}});
+$('lang').onclick=()=>{S.lang=S.lang=='en'?'ta':'en';render()};
+$('theme').onclick=()=>{S.theme=S.theme=='light'?'dark':'light';shell()};
+$('burger').onclick=()=>{$('side').classList.toggle('open');$('ov').classList.toggle('on')};
+$('ov').onclick=()=>{$('side').classList.remove('open');$('ov').classList.remove('on')};
+render();
 </script>
 </body>
 </html>
